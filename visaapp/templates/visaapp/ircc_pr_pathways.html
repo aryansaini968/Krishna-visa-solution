@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New PR Pathways for International Students in Canada | Krishna Visa Solution</title>
+    <meta name="description" content="IRCC introduces new measures to retain international talent through enhanced Permanent Residency pathways for students in Canada.">
+
+    <!-- Tailwind CSS CDN and Font Setup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Consistent Color Variables */
+        :root {
+            --color-primary: #004d56; /* Dark Teal/Navy (Brand Main) */
+            --color-accent: #fbbc04;  /* Amber/Yellow (Brand Accent) */
+            --color-light-bg: #f8f9fa; /* Light Gray */
+            --color-text: #343a40; /* Dark text */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+        main { flex: 1; }
+
+        /* Article specific styling */
+        .article-content h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 0.5rem;
+        }
+        .article-content ul, .article-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .article-content ul {
+            list-style-type: disc;
+        }
+        .article-content ol {
+            list-style-type: decimal;
+        }
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+        .article-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* WhatsApp Button style */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+
+        /* Custom highlight box */
+        .highlight-box {
+            border-left: 5px solid var(--color-accent);
+            background-color: #fefce8; /* Light yellow background */
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- HEADER (Navigation bar) -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <!-- Placeholder Logo -->
+                <img src="/static/visaapp/images/logo.png" onerror="this.onerror=null; this.src='https://placehold.co/56x56/004d56/fbbc04?text=Logo';" alt="Logo" class="w-14 h-14 object-contain rounded-lg">
+                <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+                <a href="/about-us/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">About Us</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+            <a href="/about-us/" class="block text-gray-700 hover:text-[var(--color-primary)]">About Us</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply</a>
+        </div>
+    </header>
+    <!-- End Header -->
+
+    <!-- Main Content: Article Page -->
+    <main class="container mx-auto px-4 py-8 lg:py-12 flex-grow">
+        
+        <article class="max-w-4xl mx-auto bg-white rounded-xl p-8 lg:p-12 shadow-2xl">
+
+            <!-- Title and Metadata -->
+            <header class="mb-8 border-b pb-4">
+                <p class="text-[var(--color-primary)] font-semibold uppercase text-sm mb-2">
+                    Canada Immigration News
+                </p>
+                <h1 class="text-3xl lg:text-4xl font-extrabold text-gray-900 mb-4">
+                    IRCC Introduces Sweeping New PR Pathways to Retain International Talent
+                </h1>
+                <div class="flex items-center text-sm text-gray-500 space-x-4">
+                    <span><i class="fas fa-calendar-alt mr-1"></i> Published: Oct 25, 2025</span>
+                    <span><i class="fas fa-user-circle mr-1"></i> By: Krishna Visa Immigration Team</span>
+                </div>
+            </header>
+
+            <!-- Featured Image (Placeholder) -->
+            <figure class="mb-8 rounded-lg overflow-hidden shadow-lg">
+                <img src="https://placehold.co/800x450/004d56/ffffff?text=New+Canada+PR+Pathways" 
+                     alt="Canadian landscape symbolizing opportunity for Permanent Residency" 
+                     class="w-full h-auto object-cover">
+                <figcaption class="p-3 text-sm text-gray-600 bg-gray-50 text-center">
+                    IRCC aims to simplify the transition from temporary student status to permanent resident.
+                </figcaption>
+            </figure>
+
+            <!-- Article Body -->
+            <div class="text-gray-700 text-lg article-content">
+                
+                <p class="lead text-xl font-medium text-[var(--color-primary)] mb-6">
+                    Immigration, Refugees and Citizenship Canada (IRCC) has officially announced major reforms to its Permanent Residency (PR) programs, focusing specifically on creating smoother, faster pathways for international students graduating from Canadian institutions. These measures underscore Canada's commitment to retaining high-skilled global talent.
+                </p>
+
+                <h2 class="text-2xl font-bold text-[var(--color-primary)]">The Rationale Behind the Changes</h2>
+                <p>
+                    For years, Canada has relied on international students as a primary source for its skilled immigration pool. However, graduates often faced intense competition and lengthy application processes through existing streams like Express Entry. The new changes are designed to address critical labour market shortages by ensuring graduates with Canadian work experience and education can transition to PR without unnecessary delay.
+                </p>
+
+                <div class="p-5 my-6 rounded-lg highlight-box">
+                    <p class="font-bold text-gray-800">Key takeaway:</p>
+                    <p class="text-gray-700">The primary goal of IRCC is to shift from temporary work permits to **direct PR offers** for graduates in high-demand sectors like healthcare, technology, and skilled trades.</p>
+                </div>
+
+                <h2 class="text-2xl font-bold text-[var(--color-primary)]">1. New Targeted Express Entry Categories</h2>
+                <p>
+                    The most significant change is the expansion of **category-based selection** in Express Entry. While previous draws often focused on Comprehensive Ranking System (CRS) scores alone, new draws will specifically target candidates who possess prior Canadian education and work experience in high-demand fields, irrespective of a high CRS score.
+                </p>
+                
+                <h3 class="text-xl font-semibold text-gray-800 mt-5">A. STEM and Healthcare Priority Stream</h3>
+                <p>
+                    Graduates from Science, Technology, Engineering, Mathematics (STEM) and Healthcare programs will now be prioritized. This dedicated stream aims to fast-track applications, potentially reducing processing times to as little as three to six months for eligible candidates.
+                </p>
+                
+                <h3 class="text-xl font-semibold text-gray-800 mt-5">B. Provincial Nominee Program (PNP) Alignment</h3>
+                <p>
+                    IRCC is working closely with provinces to align PNP streams with federal goals. Several provinces are expected to introduce **"Graduate Retention"** streams that eliminate the need for a job offer, provided the graduate completed an approved program and commits to working in the province for a set period.
+                </p>
+
+                <h2 class="text-2xl font-bold text-[var(--color-primary)]">2. Reduced Work Experience Requirements</h2>
+                <p>
+                    Under the previous system, many graduates required one to two years of full-time, skilled work experience post-graduation to qualify for major PR streams. The new measures significantly reduce this requirement:
+                </p>
+                <ol>
+                    <li>Graduates with **two-year diplomas or higher** in targeted fields may now qualify with as little as **six months** of skilled Canadian work experience.</li>
+                    <li>For PhD and Master’s graduates, work experience may be **waived entirely** if the applicant meets advanced language proficiency standards and commits to working in a designated priority sector.</li>
+                </ol>
+
+                <h2 class="text-2xl font-bold text-[var(--color-primary)]">3. Increased Language Flexibility</h2>
+                <p>
+                    Recognizing the diversity of Canada's student body, IRCC is introducing more flexible language testing options, including a temporary acceptance of certain online language tests for a probationary PR status. However, standard testing (IELTS, CELPIP, TEF) remains the preferred method for the final PR grant.
+                </p>
+
+                <h2 class="text-2xl font-bold text-[var(--color-primary)]">Future Implications for International Students</h2>
+                <p>
+                    These changes signal a major shift towards valuing Canadian education and work experience above all else. For prospective students, choosing a program aligned with Canada's labour market needs has become more critical than ever before. This reform simplifies the journey from student visa to Permanent Resident card, making Canada an even more attractive destination for global education.
+                </p>
+                
+                <div class="mt-8 p-6 bg-[var(--color-primary)] text-white rounded-lg shadow-xl text-center">
+                    <h3 class="text-2xl font-bold mb-3 text-[var(--color-accent)]">Ready to explore your PR pathway?</h3>
+                    <p class="mb-4">These complex pathways require careful planning. Consult with our expert team to understand how these new IRCC measures specifically apply to your profile.</p>
+                    <a href="/contact/" class="inline-block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-extrabold px-8 py-3 rounded-full shadow-lg transition duration-300">
+                        Book Your Consultation Today
+                    </a>
+                </div>
+
+            </div>
+            <!-- End Article Body -->
+        </article>
+    </main>
+    <!-- End Main Content -->
+
+    <!-- FOOTER (Consistent with previous file) -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'home' %}" class="hover:underline">Home</a></li>
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/about-us/" class="hover:underline">About Us</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions/" class="hover:underline">Terms & Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp" 
+           class="w-full h-full flex items-center justify-center">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle functionality
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        if (toggle && menu) {
+            toggle.addEventListener("click", () => {
+                menu.classList.toggle("hidden");
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,283 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Krishna Visa Solution</title>
+    <meta name="description" content="Get in touch with Krishna Visa Solution for expert visa consultation, address, phone numbers, and office hours.">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --color-primary: #004d56;
+            --color-accent: #fbbc04;
+            --color-light-bg: #f8f9fa;
+            --color-text: #343a40;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+        }
+        main { flex: 1; }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+        .contact-info-box {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--color-accent);
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+        <div class="flex items-center space-x-3">
+            <img src="{% static 'visaapp/images/logo.png' %}" alt="Logo" class="w-14 h-14 object-contain rounded-full">
+            <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+        </div>
+
+        <nav class="hidden lg:flex items-center space-x-8">
+            <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+            <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+            <a href="/career-counseling/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">How it Works</a>
+            <a href="/success-stories/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Success Stories</a>
+            <a href="/blog/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Blog</a>
+            <a href="/contact/" class="text-[var(--color-primary)] font-semibold border-b-2 border-[var(--color-accent)]">Contact</a>
+            <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                <i class="fas fa-paper-plane mr-1"></i> Apply
+            </a>
+        </nav>
+
+        <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+        <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+        <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+        <a href="/career-counseling/" class="block text-gray-700 hover:text-[var(--color-primary)]">How it Works</a>
+        <a href="/success-stories/" class="block text-gray-700 hover:text-[var(--color-primary)]">Success Stories</a>
+        <a href="/blog/" class="block text-gray-700 hover:text-[var(--color-primary)]">Blog</a>
+        <a href="/contact/" class="block text-[var(--color-primary)] font-bold">Contact</a>
+        <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply</a>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="container mx-auto px-6 py-12 lg:py-16 flex-grow">
+
+    <header class="text-center mb-16 bg-white rounded-xl p-8 lg:p-10 shadow-lg border-b-4 border-[var(--color-primary)]">
+        <i class="fas fa-headset text-6xl text-[var(--color-accent)] mb-4"></i>
+        <h1 class="mt-2 text-4xl font-extrabold text-[var(--color-primary)] sm:text-5xl">
+            Get In Touch With Our Experts
+        </h1>
+        <p class="mt-4 text-xl text-gray-600 max-w-4xl mx-auto">
+            Whether you have a quick question or are ready to start your application, our team is here to help.
+        </p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+        <!-- LEFT Side -->
+        <div class="lg:col-span-1 space-y-8">
+
+            <div class="contact-info-box">
+                <h2 class="text-2xl font-bold text-[var(--color-primary)] mb-4 flex items-center">
+                    <i class="fas fa-map-marker-alt mr-3 text-[var(--color-accent)]"></i> Our Office Location
+                </h2>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    Krishna Visa Solution Headquarters<br>
+                    Company Address Line 1,<br>
+                    City, State, ZIP 123456
+                </p>
+            </div>
+
+            <div class="contact-info-box">
+                <h2 class="text-2xl font-bold text-[var(--color-primary)] mb-4 flex items-center">
+                    <i class="fas fa-phone-square-alt mr-3 text-[var(--color-accent)]"></i> Talk to an Expert
+                </h2>
+                <p class="text-lg mb-2">
+                    <strong class="text-[var(--color-primary)]">Phone:</strong> +91-XXXXXXXXXX
+                </p>
+                <p class="text-lg">
+                    <strong class="text-[var(--color-primary)]">Email:</strong> info@krishnavisasolution.com
+                </p>
+            </div>
+
+            <div class="contact-info-box">
+                <h2 class="text-2xl font-bold text-[var(--color-primary)] mb-4 flex items-center">
+                    <i class="fas fa-clock mr-3 text-[var(--color-accent)]"></i> Working Hours
+                </h2>
+                <ul class="text-lg space-y-1 text-gray-700">
+                    <li>Monday - Friday: 9:00 AM to 6:00 PM</li>
+                    <li>Saturday: 10:00 AM to 2:00 PM</li>
+                    <li>Sunday: Closed</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- RIGHT Side -->
+        <div class="lg:col-span-2">
+
+            <div class="bg-white p-8 rounded-xl shadow-2xl mb-12 border-t-8 border-[var(--color-accent)]">
+                <h2 class="text-3xl font-bold text-[var(--color-primary)] mb-6">Send Us a Message</h2>
+
+                <form id="contactForm" class="space-y-4">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" class="w-full p-3 border rounded-lg" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" class="w-full p-3 border rounded-lg" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                        <input type="tel" class="w-full p-3 border rounded-lg" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Your Message</label>
+                        <textarea rows="4" class="w-full p-3 border rounded-lg" required></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[var(--color-primary)] text-white py-3 rounded-lg font-bold">
+                        <i class="fas fa-paper-plane mr-1"></i> Submit Inquiry
+                    </button>
+                </form>
+
+                <div id="statusMessage" class="hidden mt-4 p-4 rounded-lg text-center"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- 🌟 FINAL FOOTER (Your Design Restored) -->
+<footer class="bg-[#004d56] text-white py-12" id="contact">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+
+            <!-- Contact Info -->
+            <div>
+                <h5 class="font-bold mb-3 text-[var(--color-accent)] text-lg">Krishna Visa Solution</h5>
+                <p class="mb-2"><i class="fas fa-map-marker-alt mr-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                <p class="mb-2"><i class="fas fa-phone-alt mr-2"></i> +91-XXXXXXXXXX</p>
+                <p class="mb-2">
+                    <i class="fas fa-envelope mr-2"></i>
+                    <a href="mailto:info@krishnavisasolution.com" class="hover:underline">info@krishnavisasolution.com</a>
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h5 class="font-bold mb-3 text-lg">Quick Links</h5>
+                <ul class="space-y-2">
+                    <li><a href="/our-services/" class="hover:text-[var(--color-accent)]">Our Services</a></li>
+                    <li><a href="/our-process/" class="hover:text-[var(--color-accent)]">Process</a></li>
+                    <li><a href="/testimonials/" class="hover:text-[var(--color-accent)]">Testimonials</a></li>
+                    <li><a href="/blog/" class="hover:text-[var(--color-accent)]">Blog</a></li>
+                </ul>
+            </div>
+
+            <!-- Resources -->
+            <div>
+                <h5 class="font-bold mb-3 text-lg">Resources</h5>
+                <ul class="space-y-2">
+                    <li><a href="/privacy-policy/" class="hover:text-[var(--color-accent)]">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions/" class="hover:text-[var(--color-accent)]">Terms & Conditions</a></li>
+                    <li><a href="/faq/" class="hover:text-[var(--color-accent)]">FAQ</a></li>
+                    <li><a href="/site-map/" class="hover:text-[var(--color-accent)]">Site Map</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div>
+                <h5 class="font-bold mb-3 text-lg">Stay Connected</h5>
+                <p class="mb-3">Subscribe to our newsletter for updates.</p>
+
+                <form class="flex mb-4">
+                    <input type="email" required placeholder="Your Email"
+                        class="w-full p-2 rounded-l-lg text-black focus:outline-none">
+                    <button class="bg-[var(--color-accent)] text-black px-4 font-semibold rounded-r-lg hover:bg-[#f9a825]">
+                        Subscribe
+                    </button>
+                </form>
+
+                <div class="flex space-x-4 text-xl">
+                    <a href="#" class="hover:text-[var(--color-accent)]"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-[var(--color-accent)]"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-[var(--color-accent)]"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="hover:text-[var(--color-accent)]"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="border-gray-300 opacity-20 my-6">
+
+        <div class="text-center">
+            <small>&copy; 2025 Krishna Visa Solution. All Rights Reserved.</small>
+        </div>
+
+    </div>
+</footer>
+
+<div class="whatsapp-float">
+    <a href="https://wa.me/919876543210" target="_blank"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<!-- Script -->
+<script>
+    const toggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    toggle.addEventListener("click", () => menu.classList.toggle("hidden"));
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const statusMessage = document.getElementById('statusMessage');
+        statusMessage.textContent = 'Thank you! We will contact you shortly.';
+        statusMessage.className = 'mt-4 p-4 rounded-lg text-center bg-green-100 text-green-700';
+        statusMessage.classList.remove('hidden');
+        this.reset();
+    });
+</script>
+
+</body>
+</html>

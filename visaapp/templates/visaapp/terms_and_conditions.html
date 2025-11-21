@@ -1,0 +1,290 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions | Krishna Visa Solution</title>
+    <meta name="description" content="Official Terms and Conditions governing the use of services provided by Krishna Visa Solution.">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <!-- Note: Assuming 'visaapp/css/style.css' is present as per your base template -->
+    <link rel="stylesheet" href="{% static 'visaapp/css/style.css' %}">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'visaapp/images/favicon.ico' %}" type="image/x-icon">
+
+    <style>
+        /* Define your color variables for consistency */
+        :root {
+            --color-primary: #004d56; /* Dark Teal/Navy */
+            --color-accent: #fbbc04; /* Amber/Yellow */
+            --color-light-bg: #f8f9fa; /* Light Gray */
+            --color-text: #343a40; /* Dark text */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+        }
+        main { flex: 1; }
+
+        /* Floating WhatsApp Button Style */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+
+        /* Style for the T&C Content container */
+        .policy-container {
+            line-height: 1.75;
+            text-align: justify;
+        }
+        .policy-container h2 {
+            font-size: 1.875rem; /* 3xl */
+            font-weight: 700; /* bold */
+            color: var(--color-primary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 0.5rem;
+        }
+        .policy-container h3 {
+            font-size: 1.5rem; /* 2xl */
+            font-weight: 600; /* semi-bold */
+            color: var(--color-text);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .policy-container p, .policy-container ul {
+            margin-bottom: 1rem;
+            color: #4a5568; /* Gray-600 equivalent */
+        }
+        .policy-container ul {
+            list-style: disc;
+            margin-left: 1.5rem;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header (Consistent with other pages) -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <img src="{% static 'visaapp/images/logo.png' %}" alt="Logo" class="w-14 h-14 object-contain">
+                <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+                <a href="/career-counseling/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">How it Works</a>
+                <a href="/success-stories/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Success Stories</a>
+                <a href="/blog/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Blog</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+            <a href="/career-counseling/" class="block text-gray-700 hover:text-[var(--color-primary)]">How it Works</a>
+            <a href="/success-stories/" class="block text-gray-700 hover:text-[var(--color-primary)]">Success Stories</a>
+            <a href="/blog/" class="block text-gray-700 hover:text-[var(--color-primary)]">Blog</a>
+            <a href="/contact/" class="block text-gray-700 hover:text-[var(--color-primary)]">Contact</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply</a>
+        </div>
+    </header>
+
+    <!-- Main Content: Terms & Conditions -->
+    <main class="container mx-auto px-6 py-12 lg:py-16 flex-grow">
+        
+        <!-- Hero/Header Section for T&C -->
+        <header class="text-center mb-12 bg-white rounded-xl p-8 lg:p-10 shadow-lg border-b-4 border-[var(--color-primary)]">
+            <i class="fas fa-file-contract text-5xl text-[var(--color-accent)] mb-4"></i>
+            <h1 class="mt-2 text-4xl font-extrabold text-[var(--color-primary)] sm:text-5xl">
+                Terms and Conditions
+            </h1>
+            <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                Please read these terms carefully before using our services.
+            </p>
+        </header>
+
+        <!-- T&C Detailed Content (English) -->
+        <section class="bg-white p-8 lg:p-12 rounded-xl shadow-lg policy-container">
+
+            <p class="text-sm text-gray-500 mb-6">
+                Effective Date: November 15, 2025
+            </p>
+
+            <!-- 1. Acceptance of Terms -->
+            <h2>1. Acceptance of Terms</h2>
+            <p>
+                By using the services of Krishna Visa Solution ("we," "our," or the "Company"), you agree to be bound by these Terms and Conditions and our Privacy Policy. If you do not agree to all these terms, please do not use our services.
+            </p>
+
+            <!-- 2. Services Provided -->
+            <h2>2. Services Provided</h2>
+            <p>
+                Krishna Visa Solution provides visa and immigration consulting services, including, but not limited to, the following:
+            </p>
+            <ul>
+                <li>Visa application process guidance.</li>
+                <li>Document preparation and review assistance.</li>
+                <li>Interview preparation and advice.</li>
+                <li>Educational consulting and university selection assistance.</li>
+            </ul>
+
+            <!-- 3. User Obligations -->
+            <h2>3. User Obligations</h2>
+            <p>
+                You agree that you will provide us with accurate, complete, and up-to-date information. You will not use our services for any illegal or prohibited purpose. We are not responsible for any rejection or legal issues arising from false or misleading information provided by you.
+            </p>
+
+            <!-- 4. Fees and Payments -->
+            <h2>4. Fees and Payments</h2>
+            <p>
+                Our service fees are clearly stated on our website or by our consultant. All fees are upfront and non-refundable, except as explicitly stated in our Refund Policy.
+            </p>
+
+            <!-- 5. Limitation of Liability -->
+            <h2>5. Limitation of Liability</h2>
+            <p>
+                To the maximum extent permitted by law, Krishna Visa Solution shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits or data, arising out of your use or inability to use the services.
+            </p>
+
+            <!-- 6. Intellectual Property -->
+            <h2>6. Intellectual Property</h2>
+            <p>
+                All content, logos, designs, and services on the website are the property of Krishna Visa Solution and are protected by copyright and other intellectual property laws. You may not use, copy, or reproduce this content without our express written permission.
+            </p>
+
+            <!-- 7. Changes to Terms -->
+            <h2>7. Changes to Terms</h2>
+            <p>
+                We reserve the right to modify these Terms and Conditions at any time. Changes will be effective immediately upon posting on the website. Your continued use of the services after changes indicates your acceptance of the modified terms.
+            </p>
+
+            <!-- Contact Information -->
+            <h3 class="text-xl mt-8">Contact Information</h3>
+            <p>
+                If you have any questions about these Terms and Conditions, please contact us at:
+            </p>
+            <p>
+                Email: <a href="mailto:info@krishnavisasolution.com" class="text-[var(--color-primary)] font-semibold hover:underline">info@krishnavisasolution.com</a><br>
+                Address: Company Address Line 1, City, State, ZIP 123456
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer (Consistent with other pages) -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/our-process/" class="hover:underline">Process</a></li>
+                        <li><a href="/testimonials/" class="hover:underline">Testimonials</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources (Updated T&C Link) -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions.html/" class="hover:underline font-bold text-[var(--color-accent)]">Terms & Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button (Consistent with other pages) -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts (For Mobile Menu) -->
+    <script>
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        toggle.addEventListener("click", () => {
+            menu.classList.toggle("hidden");
+        });
+    </script>
+
+</body>
+</html>

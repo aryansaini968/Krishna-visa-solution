@@ -1,0 +1,287 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourist & Visitor Visa Consultation</title>
+    <meta name="description" content="Expert consultation and documentation support for Tourist and Visitor Visas for USA, UK, Schengen, Canada, Australia, and Singapore.">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS (Placeholder for static content) -->
+    <link rel="stylesheet" href="{% static 'visaapp/css/style.css' %}">
+
+    <!-- Favicon (Placeholder for static content) -->
+    <link rel="icon" href="{% static 'visaapp/images/favicon.ico' %}" type="image/x-icon">
+
+    <style>
+        /* Define your color variables here for consistency */
+        :root {
+            --color-primary: #004d56; /* Dark Teal/Navy */
+            --color-accent: #fbbc04;  /* Amber/Yellow */
+            --color-light-bg: #f8f9fa; /* Light Gray */
+            --color-text: #343a40; /* Dark text */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+        }
+        main { flex: 1; }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <img src="{% static 'visaapp/images/logo.png' %}" alt="Logo" class="w-14 h-14 object-contain">
+                <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+                <a href="/career-counseling/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">How it Works</a>
+                <a href="/success-stories/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Success Stories</a>
+                <a href="/blog/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Blog</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+            <a href="/career-counseling/" class="block text-gray-700 hover:text-[var(--color-primary)]">How it Works</a>
+            <a href="/success-stories/" class="block text-gray-700 hover:text-[var(--color-primary)]">Success Stories</a>
+            <a href="/blog/" class="block text-gray-700 hover:text-[var(--color-primary)]">Blog</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply</a>
+        </div>
+    </header>
+
+    <!-- Main Content: Tourist Visa Page -->
+    <main class="container mx-auto px-6 py-12 lg:py-16 flex-grow">
+        
+        <!-- Hero Section -->
+        <div class="text-center bg-white rounded-xl p-8 lg:p-12 shadow-lg border-b-4 border-emerald-600 mb-12">
+            <i class="fas fa-plane-departure text-6xl text-emerald-600 mb-4"></i>
+            <h1 class="text-4xl lg:text-5xl font-extrabold text-[var(--color-primary)] mb-4">
+                Tourist & Visitor Visa Consultation
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-6">
+                Travel the world hassle-free. We provide end-to-end assistance for **all major tourist and visitor visas** with guaranteed document compliance.
+            </p>
+            <a href="/apply/" class="inline-flex items-center bg-emerald-600 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl shadow-emerald-600/40">
+                <i class="fas fa-route mr-2"></i> Plan Your Trip & Apply Now
+            </a>
+        </div>
+        
+        <!-- Key Destinations Section -->
+        <section id="destinations" class="py-8">
+            <h2 class="text-3xl font-bold text-center text-[var(--color-primary)] mb-8">Popular Tourist Visa Destinations</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                
+                <!-- USA B-2 Card -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-red-700 text-center">
+                    <i class="fas fa-flag-usa text-4xl text-red-700 mb-3"></i>
+                    <h3 class="font-bold text-xl text-[var(--color-text)] mb-2">USA (B-2)</h3>
+                    <p class="text-sm text-gray-600">Guidance for B-2 visitor visa interviews and establishing strong ties to your home country.</p>
+                </div>
+                
+                <!-- Schengen Card -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-blue-600 text-center">
+                    <i class="fas fa-globe-europe text-4xl text-blue-600 mb-3"></i>
+                    <h3 class="font-bold text-xl text-[var(--color-text)] mb-2">Schengen Area</h3>
+                    <p class="text-sm text-gray-600">Applying for a short-stay visa to visit up to 27 European countries simultaneously.</p>
+                </div>
+                
+                <!-- UK Standard Card -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-purple-500 text-center">
+                    <i class="fas fa-plane-up text-4xl text-purple-500 mb-3"></i>
+                    <h3 class="font-bold text-xl text-[var(--color-text)] mb-2">UK Standard Visitor</h3>
+                    <p class="text-sm text-gray-600">Support for short-term tourism, family visits, and business meetings in the United Kingdom.</p>
+                </div>
+
+                 <!-- Canada Visitor Card -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-orange-500 text-center">
+                    <i class="fab fa-canadian-maple-leaf text-4xl text-orange-500 mb-3"></i>
+                    <h3 class="font-bold text-xl text-[var(--color-text)] mb-2">Canada Visitor</h3>
+                    <p class="text-sm text-gray-600">Application process for Temporary Resident Visas (TRV) and eTA eligibility.</p>
+                </div>
+
+                <!-- NEW: Singapore Card -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-green-600 text-center">
+                    <i class="fas fa-building text-4xl text-green-600 mb-3"></i>
+                    <h3 class="font-bold text-xl text-[var(--color-text)] mb-2">Singapore</h3>
+                    <p class="text-sm text-gray-600">Assistance with the electronic Short-Term Visit Pass (STVP) and required documentation for tourism.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Document Preparation & Process Section -->
+        <section id="visa-process" class="py-12 bg-white rounded-xl shadow-lg mt-12 p-8 lg:p-10">
+            <h2 class="text-3xl font-bold text-center text-[var(--color-primary)] mb-10">Our Tourist Visa Support Process</h2>
+            
+            <div class="space-y-6">
+                
+                <!-- Step 1 -->
+                <div class="flex items-start space-x-4 p-4 border-l-4 border-[var(--color-accent)] bg-gray-50 rounded-lg">
+                    <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] font-bold rounded-full">1</div>
+                    <div>
+                        <h4 class="font-semibold text-lg">Financial & Travel Itinerary Planning</h4>
+                        <p class="text-gray-600">Developing a genuine travel plan and preparing bank statements/proof of funds to demonstrate capacity for the trip.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="flex items-start space-x-4 p-4 border-l-4 border-fuchsia-500 bg-gray-50 rounded-lg">
+                    <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-fuchsia-500 text-white font-bold rounded-full">2</div>
+                    <div>
+                        <h4 class="font-semibold text-lg">Proof of Strong Home Ties</h4>
+                        <p class="text-gray-600">Structuring your application to clearly show ties (job, property, family) that ensure your return after the visit.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="flex items-start space-x-4 p-4 border-l-4 border-cyan-500 bg-gray-50 rounded-lg">
+                    <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-cyan-500 text-white font-bold rounded-full">3</div>
+                    <div>
+                        <h4 class="font-semibold text-lg">Application Form & Fee Submission</h4>
+                        <p class="text-gray-600">Filling out complex application forms accurately and ensuring all required fees are paid correctly.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="flex items-start space-x-4 p-4 border-l-4 border-emerald-600 bg-gray-50 rounded-lg">
+                    <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-emerald-600 text-white font-bold rounded-full">4</div>
+                    <div>
+                        <h4 class="font-semibold text-lg">Interview & Biometric Appointment</h4>
+                        <p class="text-gray-600">Scheduling appointments and preparing applicants for consular interviews (where required) with mock questions and answers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Why Choose Us CTA Section -->
+        <div class="text-center mt-12 bg-[var(--color-primary)] text-white p-8 rounded-xl shadow-xl">
+            <h3 class="text-3xl font-bold mb-3">Maximize Your Tourist Visa Approval Chances</h3>
+            <p class="text-lg mb-6">A minor documentation error can lead to rejection. Rely on our expertise to submit a perfect, compelling application.</p>
+            <a href="/apply/" class="inline-flex items-center bg-[var(--color-accent)] text-[var(--color-primary)] font-bold py-3 px-10 rounded-lg transition duration-300 hover:bg-[#f9a825] transform hover:scale-105 shadow-lg">
+                <i class="fa-solid fa-passport mr-2"></i> Get Professional Document Review
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/our-process/" class="hover:underline">Process</a></li>
+                        <li><a href="/testimonials/" class="hover:underline">Testimonials</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions/" class="hover:underline">Terms & Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts (For Mobile Menu) -->
+    <script>
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        toggle.addEventListener("click", () => {
+            menu.classList.toggle("hidden");
+        });
+    </script>
+
+</body>
+</html>

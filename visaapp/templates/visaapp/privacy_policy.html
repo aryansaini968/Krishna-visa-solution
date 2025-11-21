@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Krishna Visa Solution</title>
+    <meta name="description" content="Krishna Visa Solution's official Privacy Policy detailing data collection and usage practices.">
+
+    <!-- Tailwind CSS CDN and Font Setup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Define your color variables here for consistency with the main site */
+        :root {
+            --color-primary: #004d56; /* Dark Teal/Navy (Brand Main) */
+            --color-accent: #fbbc04;  /* Amber/Yellow (Brand Accent) */
+            --color-light-bg: #f8f9fa; /* Light Gray */
+            --color-text: #343a40; /* Dark text */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+        }
+        main { flex: 1; }
+        /* WhatsApp Button style */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+
+        /* General Content Styling for readability */
+        .policy-content p {
+            margin-bottom: 1.5rem; /* Increased spacing for paragraphs */
+            line-height: 1.75;
+        }
+        .policy-content h2 {
+            padding-top: 1rem;
+            margin-bottom: 1rem;
+        }
+        .policy-content ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-left: 0.5rem;
+        }
+        .policy-content li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- HEADER (Navigation bar) -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <!-- Placeholder Logo -->
+                <img src="/static/visaapp/images/logo.png" onerror="this.onerror=null; this.src='https://placehold.co/56x56/004d56/fbbc04?text=Logo';" alt="Logo" class="w-14 h-14 object-contain rounded-lg">
+                <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+                <a href="/about-us/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">About Us</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+            <a href="/about-us/" class="block text-gray-700 hover:text-[var(--color-primary)]">About Us</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply</a>
+        </div>
+    </header>
+    <!-- End Header -->
+
+    <!-- Main Content: Privacy Policy -->
+    <main class="container mx-auto px-4 py-12 lg:py-16 flex-grow">
+        
+        <div class="max-w-4xl mx-auto bg-white rounded-xl p-8 lg:p-12 shadow-2xl border-t-8 border-[var(--color-primary)]">
+            <div class="text-center mb-8">
+                <i class="fas fa-lock text-5xl text-[var(--color-accent)] mb-3"></i>
+                <h1 class="text-4xl lg:text-5xl font-extrabold text-[var(--color-primary)] mb-2">
+                    Privacy Policy
+                </h1>
+                <p class="text-lg text-gray-600">
+                    Effective Date: November 13, 2025
+                </p>
+            </div>
+
+            <!-- Policy Content -->
+            <div class="text-gray-700 policy-content">
+                <p>
+                    At Krishna Visa Solution, accessible from [Your Website Address], the privacy of our visitors is of utmost importance to us. This Privacy Policy document outlines the types of information that is collected and recorded by Krishna Visa Solution and how we use it.
+                </p>
+
+                <h2 class="text-2xl font-bold text-[var(--color-primary)]">1. Information We Collect</h2>
+                <p>
+                    We collect personal information that you voluntarily provide to us when you express an interest in obtaining information about us or our products and services, when you participate in activities on the website, or otherwise contact us.
+                </p>
+                <p>The personal information we collect depends on the context of your interactions with us, the choices you make, and the features you use, and may include:</p>
+                <ul>
+                    <li>**Personal Identification Data:** Name, Email Address, Phone Number, and physical address.</li>
+                    <li>**Visa-Specific Data:** Nationality, visa type of interest (e.g., Student, Tourist, PR), and background details relevant to your enquiry.</li>
+                    <li>**Usage Data:** Information collected automatically when you visit our website, such as your IP address, browser type, operating system, and the pages you view.</li>
+                </ul>
+
+                <h2 class="text-2xl font-bold text-[var(--color-primary)]">2. How We Use Your Information</h2>
+                <p>We use the information we collect in various ways, including to:</p>
+                <ul>
+                    <li>Provide, operate, and maintain our website and services.</li>
+                    <li>Improve, personalize, and expand our website and services.</li>
+                    <li>Understand and analyze how you use our website.</li>
+                    <li>Communicate with you, either directly or through one of our partners, including for customer service, to provide you with updates and other information relating to the website, and for marketing and promotional purposes.</li>
+                    <li>Process your visa application enquiries and consultation requests.</li>
+                </ul>
+
+                <h2 class="text-2xl font-bold text-[var(--color-primary)]">3. Sharing and Disclosure of Information</h2>
+                <p>
+                    We do not sell, trade, or otherwise transfer your Personally Identifiable Information to outside parties without providing you with advance notice. This does not include website hosting partners and other parties who assist us in operating our website, conducting our business, or serving our users, so long as those parties agree to keep this information confidential.
+                </p>
+                <p>
+                    We may also release information when its release is appropriate to comply with the law, enforce our site policies, or protect ours or others' rights, property, or safety.
+                </p>
+
+                <h2 class="text-2xl font-bold text-[var(--color-primary)]">4. Data Security</h2>
+                <p>
+                    We implement a variety of security measures to maintain the safety of your personal information when you place an enquiry or enter, submit, or access your personal information. However, no method of transmission over the Internet, or method of electronic storage, is 100% secure.
+                </p>
+
+                <h2 class="text-2xl font-bold text-[var(--color-primary)]">5. Your Rights (GDPR / CCPA, etc.)</h2>
+                <p>
+                    Depending on your location, you may have the right to access, update, or delete the personal information we hold about you. If you would like to exercise any of these rights, please contact us using the contact details provided below.
+                </p>
+
+                <h2 class="text-2xl font-bold text-[var(--color-primary)]">6. Changes to This Privacy Policy</h2>
+                <p>
+                    We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Effective Date" at the top. You are advised to review this Privacy Policy periodically for any changes.
+                </p>
+
+                <h2 class="text-2xl font-bold text-[var(--color-primary)]">7. Contact Us</h2>
+                <p>
+                    If you have any questions about this Privacy Policy, please contact us at:
+                </p>
+                <p class="font-semibold">
+                    Email: <a href="mailto:info@krishnavisasolution.com" class="text-[var(--color-primary)] hover:underline">info@krishnavisasolution.com</a><br>
+                    Phone: +91-XXXXXXXXXX
+                </p>
+            </div>
+            <!-- End Policy Content -->
+        </div>
+    </main>
+    <!-- End Main Content -->
+
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'home' %}" class="hover:underline">Home</a></li>
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/about-us/" class="hover:underline">About Us</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions/" class="hover:underline">Terms & Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp" 
+           class="w-full h-full flex items-center justify-center">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle functionality
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        if (toggle && menu) {
+            toggle.addEventListener("click", () => {
+                menu.classList.toggle("hidden");
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 5-Step Process | Krishna Visa Solution</title>
+    <meta name="description" content="Understand the step-by-step visa application and consultation process at Krishna Visa Solution.">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --color-primary: #004d56;
+            --color-accent: #fbbc04;
+            --color-light-bg: #f5f7fa;
+            --color-text: #212529;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main { flex: 1; }
+
+        .process-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .process-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        @media (min-width: 1024px) {
+            #process-timeline {
+                position: relative;
+                padding-top: 2rem;
+            }
+            #process-timeline::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 50%;
+                width: 4px;
+                height: 100%;
+                background: var(--color-accent);
+                border-radius: 2px;
+                transform: translateX(-50%);
+                z-index: 0;
+            }
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 6px 15px rgba(0, 77, 86, 0.4);
+            z-index: 50;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            background-color: #1ebc59;
+            transform: scale(1.15) rotate(5deg);
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <img src="{% static 'visaapp/images/logo.png' %}" alt="Logo" class="w-14 h-14 object-contain">
+                <span class="text-2xl md:text-3xl font-extrabold text-[var(--color-primary)] tracking-tight">
+                    Krishna Visa Solution
+                </span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-accent)] font-semibold">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-accent)] font-semibold">Services</a>
+                <a href="/our-process/" class="text-gray-700 hover:text-[var(--color-accent)] font-semibold">Our Process</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-accent)] font-semibold">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-bold px-6 py-2 rounded-lg shadow-md transition-transform duration-300 transform hover:scale-105">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply Now
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-[var(--color-primary)] text-3xl p-2 rounded-lg hover:bg-gray-100 transition duration-200">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 px-6 py-4 space-y-4">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-accent)] font-medium">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-accent)] font-medium">Services</a>
+            <a href="/our-process/" class="block text-gray-700 hover:text-[var(--color-accent)] font-medium">Our Process</a>
+            <a href="/contact/" class="block text-gray-700 hover:text-[var(--color-accent)] font-medium">Contact</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center font-bold py-3 rounded-xl shadow-md">
+                <i class="fas fa-paper-plane mr-2"></i> Apply Now
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="container mx-auto px-4 py-12 lg:py-20 flex-grow">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="text-[var(--color-accent)] font-semibold uppercase tracking-wider mb-2">Our Method</p>
+                <h1 class="text-4xl lg:text-5xl font-extrabold text-[var(--color-primary)] mb-4">
+                    The 5-Step Visa Solution Process
+                </h1>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    We simplify complexity. Follow our structured approach for efficiency and the highest chance of success.
+                </p>
+            </div>
+
+            <!-- Process Steps -->
+            <div id="process-timeline" class="grid grid-cols-1 gap-12 lg:gap-20">
+                <!-- Step 1 -->
+                <div class="process-card bg-white p-8 rounded-2xl shadow-md relative z-10">
+                    <h3 class="text-2xl font-bold text-[var(--color-primary)] mb-3"><i class="fas fa-comments text-[var(--color-accent)] mr-2"></i> Step 1: Consultation</h3>
+                    <p class="text-gray-700 leading-relaxed">We start with a detailed consultation to understand your immigration goals, eligibility, and preferences.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="process-card bg-white p-8 rounded-2xl shadow-md relative z-10">
+                    <h3 class="text-2xl font-bold text-[var(--color-primary)] mb-3"><i class="fas fa-user-check text-[var(--color-accent)] mr-2"></i> Step 2: Profile Evaluation</h3>
+                    <p class="text-gray-700 leading-relaxed">Our experts assess your profile, calculate points (if applicable), and recommend the best visa pathways.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="process-card bg-white p-8 rounded-2xl shadow-md relative z-10">
+                    <h3 class="text-2xl font-bold text-[var(--color-primary)] mb-3"><i class="fas fa-file-alt text-[var(--color-accent)] mr-2"></i> Step 3: Documentation</h3>
+                    <p class="text-gray-700 leading-relaxed">We assist in collecting, preparing, and verifying all required documents for your visa category.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="process-card bg-white p-8 rounded-2xl shadow-md relative z-10">
+                    <h3 class="text-2xl font-bold text-[var(--color-primary)] mb-3"><i class="fas fa-paper-plane text-[var(--color-accent)] mr-2"></i> Step 4: Submission</h3>
+                    <p class="text-gray-700 leading-relaxed">Your application is submitted with precision and compliance with the immigration authority’s requirements.</p>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="process-card bg-white p-8 rounded-2xl shadow-md relative z-10">
+                    <h3 class="text-2xl font-bold text-[var(--color-primary)] mb-3"><i class="fas fa-passport text-[var(--color-accent)] mr-2"></i> Step 5: Visa & Settlement</h3>
+                    <p class="text-gray-700 leading-relaxed">We guide you until visa approval and even help with post-landing support in your destination country.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-16">
+                <a href="/apply/" class="inline-block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-bold text-lg px-10 py-4 rounded-lg shadow-md transition-transform hover:scale-105">
+                    Start Your Application <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[var(--color-primary)] text-white py-12 mt-10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
+            <div>
+                <h5 class="font-bold text-2xl mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                <p class="text-sm text-gray-300"><i class="fas fa-map-marker-alt mr-2 text-[var(--color-accent)]"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                <p class="text-sm text-gray-300"><i class="fas fa-phone-alt mr-2 text-[var(--color-accent)]"></i> +91-XXXXXXXXXX</p>
+                <p class="text-sm text-gray-300"><i class="fas fa-envelope mr-2 text-[var(--color-accent)]"></i> <a href="mailto:info@krishnavisasolution.com" class="hover:text-[var(--color-accent)]">info@krishnavisasolution.com</a></p>
+            </div>
+
+            <div>
+                <h5 class="font-bold mb-3 text-[var(--color-accent)]">Quick Links</h5>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="/our-services/" class="hover:text-[var(--color-accent)]">Our Services</a></li>
+                    <li><a href="/our-process/" class="hover:text-[var(--color-accent)]">Process</a></li>
+                    <li><a href="/testimonials/" class="hover:text-[var(--color-accent)]">Testimonials</a></li>
+                    <li><a href="/blog/" class="hover:text-[var(--color-accent)]">Blog</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="font-bold mb-3 text-[var(--color-accent)]">Resources</h5>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="/privacy-policy/" class="hover:text-[var(--color-accent)]">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions/" class="hover:text-[var(--color-accent)]">Terms & Conditions</a></li>
+                    <li><a href="/faq/" class="hover:text-[var(--color-accent)]">FAQ</a></li>
+                    <li><a href="/site-map/" class="hover:text-[var(--color-accent)]">Site Map</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="font-bold mb-3 text-[var(--color-accent)]">Stay Connected</h5>
+                <p class="text-sm text-gray-300 mb-3">Subscribe to our newsletter for updates.</p>
+                <form action="#" method="POST" class="flex items-center mb-4">
+                    <input type="email" placeholder="Your Email" required
+                        class="w-full px-3 py-2 rounded-l-lg focus:outline-none text-gray-800">
+                    <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-bold px-4 py-2 rounded-r-lg hover:bg-[#f9a825]">
+                        Subscribe
+                    </button>
+                </form>
+                <div class="flex space-x-4 text-lg">
+                    <a href="#" class="hover:text-[var(--color-accent)]"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-[var(--color-accent)]"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-[var(--color-accent)]"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="hover:text-[var(--color-accent)]"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10 border-t border-gray-500/30 pt-4 text-center text-sm text-gray-400">
+            © 2025 Krishna Visa Solution. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        toggle.addEventListener("click", () => menu.classList.toggle("hidden"));
+    </script>
+</body>
+</html>

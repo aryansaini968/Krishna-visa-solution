@@ -1,0 +1,285 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permanent Residency (PR) | Skilled Migration</title>
+    <meta name="description" content="Expert consultation for Permanent Residency (PR) and skilled migration through points-based systems for Canada, Australia, and Germany.">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'visaapp/css/style.css' %}">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'visaapp/images/favicon.ico' %}" type="image/x-icon">
+
+    <style>
+        /* Define your color variables here for consistency with the provided template */
+        :root {
+            --color-primary: #004d56; /* Dark Teal/Navy */
+            --color-accent: #fbbc04;  /* Amber/Yellow */
+            --color-light-bg: #f8f9fa; /* Light Gray */
+            --color-text: #343a40; /* Dark text */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+        }
+        main { flex: 1; }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header (Navigation is retained in English/Global terms) -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <img src="{% static 'visaapp/images/logo.png' %}" alt="Logo" class="w-14 h-14 object-contain">
+                <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+                <a href="/career-counseling/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">How it Works</a>
+                <a href="/success-stories/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Success Stories</a>
+                <a href="/blog/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Blog</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+            <a href="/career-counseling/" class="block text-gray-700 hover:text-[var(--color-primary)]">How it Works</a>
+            <a href="/success-stories/" class="block text-gray-700 hover:text-[var(--color-primary)]">Success Stories</a>
+            <a href="/blog/" class="block text-gray-700 hover:text-[var(--color-primary)]">Blog</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply</a>
+        </div>
+    </header>
+
+    <!-- Main Content: PR / Skilled Migration Page -->
+    <main class="container mx-auto px-6 py-12 lg:py-16 flex-grow">
+        
+        <!-- Hero Section -->
+        <div class="text-center bg-white rounded-xl p-8 lg:p-12 shadow-lg border-b-4 border-red-600 mb-12">
+            <i class="fas fa-landmark text-6xl text-red-600 mb-4"></i>
+            <h1 class="text-4xl lg:text-5xl font-extrabold text-[var(--color-primary)] mb-4">
+                Permanent Residency (PR) & Skilled Migration
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-6">
+                Achieve your dreams through Skilled Immigration. We help you succeed in **Points-Based Systems** and **Direct PR** programs.
+            </p>
+            <a href="/apply/" class="inline-flex items-center bg-red-600 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl shadow-red-600/40">
+                <i class="fas fa-calculator mr-2"></i> Free PR Points Assessment
+            </a>
+        </div>
+        
+        <!-- Key PR Pathways Section -->
+        <section id="pathways" class="py-8">
+            <h2 class="text-3xl font-bold text-center text-[var(--color-primary)] mb-8">Top PR & Skilled Migration Programs</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Canada Express Entry Card -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-blue-700">
+                    <i class="fab fa-canadian-maple-leaf text-4xl text-blue-700 mb-3"></i>
+                    <h3 class="font-bold text-xl text-[var(--color-text)] mb-2">Canada: Express Entry</h3>
+                    <p class="text-base text-gray-600">The fastest and most popular route for the Federal Skilled Worker Program (FSWP). Application is based on the CRS score.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-500 mt-3 space-y-1">
+                        <li><i class="fas fa-check text-green-500 mr-1"></i> Points-Based System (CRS)</li>
+                        <li><i class="fas fa-check text-green-500 mr-1"></i> Provincial Nominee Programs (PNP)</li>
+                    </ul>
+                </div>
+                
+                <!-- Australia SkillSelect Card -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-yellow-500">
+                    <i class="fas fa-kangaroo text-4xl text-yellow-500 mb-3"></i>
+                    <h3 class="font-bold text-xl text-[var(--color-text)] mb-2">Australia: SkillSelect</h3>
+                    <p class="text-base text-gray-600">EOI process for Skilled Independent Visa (Subclass 189) and State/Territory Nominated Visa (Subclass 190).</p>
+                    <ul class="list-disc list-inside text-sm text-gray-500 mt-3 space-y-1">
+                        <li><i class="fas fa-check text-green-500 mr-1"></i> Skill Assessment (e.g., ACS, Engineers Australia)</li>
+                        <li><i class="fas fa-check text-green-500 mr-1"></i> Occupation List (MLTSSL/STSOL)</li>
+                    </ul>
+                </div>
+                
+                <!-- Germany Permanent Settlement Card -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-green-600">
+                    <i class="fas fa-beer text-4xl text-green-600 mb-3"></i>
+                    <h3 class="font-bold text-xl text-[var(--color-text)] mb-2">Germany: Permanent Settlement</h3>
+                    <p class="text-base text-gray-600">Pathway to obtaining PR in 21 to 33 months for Blue Card holders or skilled professionals.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-500 mt-3 space-y-1">
+                        <li><i class="fas fa-check text-green-500 mr-1"></i> Job Search Visa (6 months)</li>
+                        <li><i class="fas fa-check text-green-500 mr-1"></i> Language Proficiency Requirements</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Process Steps Section -->
+        <section id="pr-process" class="py-12 bg-white rounded-xl shadow-lg mt-12 p-8 lg:p-10">
+            <h2 class="text-3xl font-bold text-center text-[var(--color-primary)] mb-10">PR Application Process (A General View)</h2>
+            
+            <div class="space-y-6">
+                
+                <!-- Step 1 -->
+                <div class="flex items-start space-x-4 p-4 border-l-4 border-[var(--color-accent)] bg-gray-50 rounded-lg">
+                    <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] font-bold rounded-full">1</div>
+                    <div>
+                        <h4 class="font-semibold text-lg">Eligibility & Points Calculation</h4>
+                        <p class="text-gray-600">We calculate points based on your age, education, work experience, and IELTS/PTE scores and determine your overall eligibility.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="flex items-start space-x-4 p-4 border-l-4 border-blue-400 bg-gray-50 rounded-lg">
+                    <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-blue-400 text-white font-bold rounded-full">2</div>
+                    <div>
+                        <h4 class="font-semibold text-lg">Skill Assessment & Language Test</h4>
+                        <p class="text-gray-600">Assistance with necessary skill assessments (WES/ECA/ACS/VETASSESS, etc.) and English/French language tests, according to your profession.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="flex items-start space-x-4 p-4 border-l-4 border-red-500 bg-gray-50 rounded-lg">
+                    <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-red-500 text-white font-bold rounded-full">3</div>
+                    <div>
+                        <h4 class="font-semibold text-lg">Expression of Interest (EOI) Submission</h4>
+                        <p class="text-gray-600">Properly submitting your profile on the government portal (Express Entry/SkillSelect) to secure an Invitation to Apply (ITA).</p>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="flex items-start space-x-4 p-4 border-l-4 border-green-600 bg-gray-50 rounded-lg">
+                    <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-green-600 text-white font-bold rounded-full">4</div>
+                    <div>
+                        <h4 class="font-semibold text-lg">Final PR Application & Documentation</h4>
+                        <p class="text-gray-600">After receiving the ITA, preparing all required documents, medicals, and police clearances to submit the final visa application.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Why Choose Us CTA Section -->
+        <div class="text-center mt-12 bg-[var(--color-primary)] text-white p-8 rounded-xl shadow-xl">
+            <h3 class="text-3xl font-bold mb-3">Ready to Start Your New Life Abroad?</h3>
+            <p class="text-lg mb-6">The PR journey can be long and complex. Strengthen your PR application with our expert guidance.</p>
+            <a href="/apply/" class="inline-flex items-center bg-[var(--color-accent)] text-[var(--color-primary)] font-bold py-3 px-10 rounded-lg transition duration-300 hover:bg-[#f9a825] transform hover:scale-105 shadow-lg">
+                <i class="fa-solid fa-map-location-dot mr-2"></i> Start Your PR Journey Now
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer (Footer content is retained in English/Global terms) -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/our-process/" class="hover:underline">Process</a></li>
+                        <li><a href="/testimonials/" class="hover:underline">Testimonials</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions/" class="hover:underline">Terms & Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button (Retained) -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts (For Mobile Menu) -->
+    <script>
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        toggle.addEventListener("click", () => {
+            menu.classList.toggle("hidden");
+        });
+    </script>
+
+</body>
+</html>

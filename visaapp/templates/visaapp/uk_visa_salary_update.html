@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Skilled Worker Visa: Salary Threshold Changes | Krishna Visa Solution</title>
+    <meta name="description" content="An overview of the updated salary requirements for UK Skilled Worker (Tier 2) visa applicants effective from April 2024.">
+
+    <!-- Tailwind CSS CDN and Font Setup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Consistent Color Variables */
+        :root {
+            --color-primary: #004d56; /* Dark Teal/Navy (Brand Main) */
+            --color-accent: #fbbc04;  /* Amber/Yellow (Brand Accent) */
+            --color-light-bg: #f8f9fa; /* Light Gray */
+            --color-text: #343a40; /* Dark text */
+            --color-secondary: #008751; /* UK Theme - Green */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+        main { flex: 1; }
+
+        /* Article specific styling */
+        .article-content h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--color-secondary);
+            padding-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+        .article-content ul, .article-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .article-content ul {
+            list-style-type: disc;
+        }
+        .article-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Callout Box - UK Red/White Theme */
+        .uk-alert {
+            border: 1px solid #dc2626; /* Red border */
+            background-color: #fef2f2; /* Very light red background */
+            color: #991b1b; /* Dark red text */
+        }
+        
+        /* Table Styling */
+        .data-table th, .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .data-table th {
+            background-color: var(--color-primary);
+            color: white;
+            font-weight: 600;
+        }
+        .data-table tr:hover {
+            background-color: #f3f4f6;
+        }
+
+        /* WhatsApp Button style */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- HEADER (Navigation bar) -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <!-- Placeholder Logo -->
+                <img src="/static/visaapp/images/logo.png" onerror="this.onerror=null; this.src='https://placehold.co/56x56/004d56/fbbc04?text=Logo';" alt="Logo" class="w-14 h-14 object-contain rounded-lg">
+                <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+                <a href="/about-us/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">About Us</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+            <a href="/about-us/" class="block text-gray-700 hover:text-[var(--color-primary)]">About Us</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply</a>
+        </div>
+    </header>
+    <!-- End Header -->
+
+    <!-- Main Content: Article Page (UK Focus) -->
+    <main class="container mx-auto px-4 py-8 lg:py-12 flex-grow">
+        
+        <article class="max-w-4xl mx-auto bg-white rounded-xl p-8 lg:p-12 shadow-2xl">
+
+            <!-- Title and Metadata -->
+            <header class="mb-8 border-b pb-4">
+                <p class="text-red-600 font-semibold uppercase text-sm mb-2">
+                    UK Immigration Update
+                </p>
+                <h1 class="text-3xl lg:text-4xl font-extrabold text-gray-900 mb-4">
+                    UK Skilled Worker Visa: Significant Salary Threshold Changes
+                </h1>
+                <div class="flex items-center text-sm text-gray-500 space-x-4">
+                    <span><i class="fas fa-calendar-alt mr-1"></i> Effective: April 4, 2024</span>
+                    <span><i class="fas fa-flag-checkered mr-1"></i> Visa Type: Skilled Worker (Tier 2)</span>
+                </div>
+            </header>
+
+            <!-- Featured Image (Placeholder) -->
+            <figure class="mb-8 rounded-lg overflow-hidden shadow-lg">
+                <img src="https://placehold.co/800x450/dc2626/ffffff?text=UK+Visa+Changes" 
+                     alt="UK flag and scales of justice symbolizing immigration rules" 
+                     class="w-full h-auto object-cover">
+                <figcaption class="p-3 text-sm text-gray-600 bg-gray-50 text-center">
+                    The UK government has implemented new measures to reduce net migration by adjusting salary thresholds.
+                </figcaption>
+            </figure>
+
+            <!-- Article Body -->
+            <div class="text-gray-700 text-lg article-content">
+                
+                <p class="lead text-xl font-medium text-[var(--color-primary)] mb-6">
+                    The UK Home Office has confirmed substantial increases to the minimum salary required for the **Skilled Worker Visa (formerly Tier 2)**. These changes, effective from April 4, 2024, represent one of the most significant updates to the UK's points-based immigration system since its introduction.
+                </p>
+
+                <h2 class="text-2xl font-bold">The New General Salary Threshold</h2>
+                <p>
+                    The general minimum salary threshold for the Skilled Worker Visa has seen a major uplift. This threshold must be met alongside the 'going rate' for the specific occupation code.
+                </p>
+
+                <div class="p-5 my-6 rounded-lg uk-alert flex items-start space-x-3">
+                    <i class="fas fa-exclamation-triangle mt-1 text-2xl"></i>
+                    <div>
+                        <p class="font-bold text-lg">CRITICAL CHANGE ALERT:</p>
+                        <p>
+                            The minimum general salary threshold has increased from approximately $\text{£}26,200$ to **$\text{£}38,700$ per year**. This is an increase of nearly 50\%.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-semibold text-gray-800 mt-5">Summary of Old vs. New Thresholds</h3>
+                <div class="overflow-x-auto mb-6">
+                    <table class="data-table w-full rounded-lg overflow-hidden">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Old Threshold (Pre-April 2024)</th>
+                                <th>New Threshold (Post-April 2024)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>**General Minimum Salary**</td>
+                                <td>~$\text{£}26,200$</td>
+                                <td class="font-bold text-red-700">**$\text{£}38,700$**</td>
+                            </tr>
+                            <tr>
+                                <td>**Occupational Going Rate**</td>
+                                <td>Median (50th percentile)</td>
+                                <td>**Median (50th percentile)**, calculated using up-to-date data.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 class="text-2xl font-bold">Exemptions and Transitional Arrangements</h2>
+                <p>
+                    The government has introduced exemptions for certain groups to cushion the impact of these drastic changes. It is crucial for applicants to understand if they fall under an exception, as this could dramatically reduce the required salary.
+                </p>
+                <ul>
+                    <li>**Health and Education Sector:** Roles on the Health and Care Visa route and those related to national pay scales (like teachers) are largely exempt from the $\text{£}38,700$ threshold and have separate, lower requirements.</li>
+                    <li>**Applicants Already on the Route:** Individuals who were already in the Skilled Worker route before the new rules came into force (i.e., applications submitted before April 4, 2024) and are applying to extend or change employment within the route, will benefit from a lower transitional minimum threshold (approximately $\text{£}29,000$).</li>
+                    <li>**'New Entrants' and PhD Holders:** Individuals qualifying as 'New Entrants' (e.g., recent graduates) or those with a PhD relevant to the job may qualify for a lower threshold, though this transitional threshold is also higher than previous rates.</li>
+                </ul>
+
+                <h2 class="text-2xl font-bold">Impact on Prospective Applicants</h2>
+                <p>
+                    These changes significantly raise the bar for employers sponsoring foreign workers. For prospective applicants, this means:
+                </p>
+                <ol>
+                    <li>**Job Search Focus:** You must now target jobs where the offered salary is substantially higher, meeting both the new general minimum and the occupation-specific going rate.</li>
+                    <li>**Greater Competition:** The pool of eligible jobs has shrunk, making competition for high-paying sponsored roles even tougher.</li>
+                    <li>**Increased Importance of Exemptions:** Utilizing any applicable exemptions (like the Health and Care Visa) is now paramount for eligibility.</li>
+                </ol>
+
+                <p>
+                    We highly recommend that all prospective UK Skilled Worker Visa applicants seek professional advice to accurately calculate their required salary based on the new points-based system and occupational codes.
+                </p>
+                
+                <div class="mt-8 p-6 bg-red-800 text-white rounded-lg shadow-xl text-center">
+                    <h3 class="text-2xl font-bold mb-3 text-[var(--color-accent)]">Need Personalized Advice on UK Visas?</h3>
+                    <p class="mb-4">The new UK immigration landscape is complex. Let us guide you through the updated salary requirements and point calculations to ensure your application is compliant.</p>
+                    <a href="/contact/" class="inline-block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-extrabold px-8 py-3 rounded-full shadow-lg transition duration-300">
+                        Discuss My UK Visa Profile
+                    </a>
+                </div>
+
+            </div>
+            <!-- End Article Body -->
+        </article>
+    </main>
+    <!-- End Main Content -->
+
+    <!-- FOOTER (Consistent with previous file) -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'home' %}" class="hover:underline">Home</a></li>
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/about-us/" class="hover:underline">About Us</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions/" class="hover:underline">Terms & Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp" 
+           class="w-full h-full flex items-center justify-center">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle functionality
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        if (toggle && menu) {
+            toggle.addEventListener("click", () => {
+                menu.classList.toggle("hidden");
+            });
+        }
+    </script>
+
+</body>
+</html>

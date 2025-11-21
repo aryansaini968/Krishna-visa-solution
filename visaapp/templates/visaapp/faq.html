@@ -1,0 +1,360 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Frequently Asked Questions | Krishna Visa Solution</title>
+    <meta name="description" content="Find answers to frequently asked questions about visa application, consulting services, fees, and the process at Krishna Visa Solution.">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <!-- Note: Assuming 'visaapp/css/style.css' is present as per your base template -->
+    <link rel="stylesheet" href="{% static 'visaapp/css/style.css' %}">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'visaapp/images/favicon.ico' %}" type="image/x-icon">
+
+    <style>
+        /* Define your color variables for consistency */
+        :root {
+            --color-primary: #004d56; /* Dark Teal/Navy */
+            --color-accent: #fbbc04; /* Amber/Yellow */
+            --color-light-bg: #f8f9fa; /* Light Gray */
+            --color-text: #343a40; /* Dark text */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+        }
+        main { flex: 1; }
+
+        /* Floating WhatsApp Button Style */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+
+        /* Custom Styles for FAQ Accordion */
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0; /* slate-200 */
+            background-color: white;
+            transition: background-color 0.2s;
+        }
+        .faq-question {
+            cursor: pointer;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--color-primary);
+            font-size: 1.125rem; /* lg */
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            padding: 0 1.5rem;
+            color: #4a5568; /* gray-600 */
+        }
+        .faq-answer-content {
+            padding-bottom: 1.5rem;
+            padding-top: 0.5rem;
+        }
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        .faq-item.active .faq-question {
+            background-color: var(--color-light-bg);
+        }
+
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header (Consistent with other pages) -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <img src="{% static 'visaapp/images/logo.png' %}" alt="Logo" class="w-14 h-14 object-contain">
+                <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+                <a href="/career-counseling/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">How it Works</a>
+                <a href="/success-stories/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Success Stories</a>
+                <a href="/blog/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Blog</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+            <a href="/career-counseling/" class="block text-gray-700 hover:text-[var(--color-primary)]">How it Works</a>
+            <a href="/success-stories/" class="block text-gray-700 hover:text-[var(--color-primary)]">Success Stories</a>
+            <a href="/blog/" class="block text-gray-700 hover:text-[var(--color-primary)]">Blog</a>
+            <a href="/contact/" class="block text-gray-700 hover:text-[var(--color-primary)]">Contact</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply</a>
+        </div>
+    </header>
+
+    <!-- Main Content: FAQ Page -->
+    <main class="container mx-auto px-6 py-12 lg:py-16 flex-grow">
+        
+        <!-- Hero/Header Section for FAQ -->
+        <header class="text-center mb-12 bg-white rounded-xl p-8 lg:p-10 shadow-lg border-b-4 border-[var(--color-accent)]">
+            <i class="fas fa-question-circle text-5xl text-[var(--color-primary)] mb-4"></i>
+            <h1 class="mt-2 text-4xl font-extrabold text-[var(--color-primary)] sm:text-5xl">
+                Frequently Asked Questions (FAQ)
+            </h1>
+            <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                Everything you need to know about our visa and immigration consulting services.
+            </p>
+        </header>
+
+        <!-- FAQ Accordion Section -->
+        <section class="max-w-4xl mx-auto rounded-xl shadow-2xl overflow-hidden mb-12 border border-gray-200">
+            
+            <div id="faq-accordion">
+                
+                <!-- FAQ Item 1 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What services does Krishna Visa Solution offer?</span>
+                        <i class="fas fa-chevron-down text-xl"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            We offer comprehensive consulting services for study visas (e.g., Canada, USA, UK, Australia), permanent residency applications, documentation review, financial guidance, and personalized interview preparation. Our goal is to make the complex immigration process simple and clear for you.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you guarantee a visa approval?</span>
+                        <i class="fas fa-chevron-down text-xl"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            No consulting firm can guarantee visa approval, as the final decision rests solely with the respective government's visa office. We guarantee meticulous service, accurate document submission, and the best possible preparation to maximize your chances of success based on current regulations.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is your fee and refund policy?</span>
+                        <i class="fas fa-chevron-down text-xl"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Our consultation fees vary based on the complexity and type of visa service required. All fees are discussed upfront during your initial consultation. Generally, service fees are non-refundable once the process of document preparation and submission has begun, as per our detailed Terms & Conditions.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How long does the visa application process usually take?</span>
+                        <i class="fas fa-chevron-down text-xl"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            The timeline depends heavily on the country, the visa type, and the processing times of the embassy. Typically, it can take anywhere from 4 weeks to several months after submission. We provide you with estimated processing times specific to your case during the initial planning phase.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I start the process with Krishna Visa Solution?</span>
+                        <i class="fas fa-chevron-down text-xl"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Starting is easy! You can click the "Apply" button or "Book Your Free Consultation" link on our website. This will allow you to schedule an initial consultation where we assess your profile, discuss your goals, and outline the customized steps needed for your application.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 6 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can you help me choose the right course and university?</span>
+                        <i class="fas fa-chevron-down text-xl"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes, absolutely. Our educational consultants provide in-depth career counseling to help you select the most suitable courses and top-ranking universities abroad that align with your academic background, career aspirations, and eligibility for a post-study work visa.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <div class="text-center mt-12 bg-[var(--color-primary)] text-white p-8 rounded-xl shadow-xl">
+            <h3 class="text-3xl font-bold mb-3">Still Have Questions?</h3>
+            <p class="text-lg mb-6">If your query is not listed above, our team is ready to provide personalized support.</p>
+            <a href="/contact/" class="inline-flex items-center bg-[var(--color-accent)] text-[var(--color-primary)] font-bold py-3 px-10 rounded-lg transition duration-300 hover:bg-[#f9a825] transform hover:scale-105 shadow-lg">
+                <i class="fa-solid fa-phone-alt mr-2"></i> Contact an Expert
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer (Consistent with other pages) -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/our-process/" class="hover:underline">Process</a></li>
+                        <li><a href="/testimonials/" class="hover:underline">Testimonials</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources (Update the FAQ link) -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions/" class="hover:underline">Terms & Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline font-bold text-[var(--color-accent)]">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button (Consistent with other pages) -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts (For Mobile Menu & Accordion Functionality) -->
+    <script>
+        // Mobile Menu Toggle
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        toggle.addEventListener("click", () => {
+            menu.classList.toggle("hidden");
+        });
+
+        // FAQ Accordion Logic
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+
+            // Initialize all answers to max-height: 0
+            answer.style.maxHeight = '0px';
+
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+
+                // Close all other open items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-answer').style.maxHeight = '0px';
+                    }
+                });
+
+                // Toggle the clicked item
+                if (!isActive) {
+                    item.classList.add('active');
+                    // Set max-height to the scroll height of the content to enable the transition
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                } else {
+                    item.classList.remove('active');
+                    answer.style.maxHeight = '0px';
+                }
+            });
+        });
+
+    </script>
+
+</body>
+</html>

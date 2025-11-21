@@ -1,0 +1,306 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Spouse Visa | Krishna Visa Solution</title>
+    <meta name="description" content="Expert guidance for UK Spouse/Partner Visa (Settlement Visa), assistance with financial and language requirements.">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS (Assuming style.css exists) -->
+    <link rel="stylesheet" href="{% static 'visaapp/css/style.css' %}">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'visaapp/images/favicon.ico' %}" type="image/x-icon">
+
+    <style>
+        /* Define your color variables here for consistency */
+        :root {
+            --color-primary: #004d56; /* Dark Teal/Navy */
+            --color-accent: #fbbc04;  /* Amber/Yellow */
+            --color-light-bg: #f8f9fa; /* Light Gray */
+            --color-text: #343a40; /* Dark text */
+            --color-uk-red: #C8102E; /* UK Flag Red for emphasis */
+            --color-uk-blue: #012169; /* UK Flag Blue for secondary emphasis */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+        }
+        main { flex: 1; }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+        
+        /* Style for the process line, adapted for horizontal flow on desktop */
+        .process-flow-grid {
+            position: relative;
+        }
+        @media (min-width: 768px) {
+            .process-flow-grid::before {
+                content: '';
+                position: absolute;
+                top: 45px; /* Adjust based on circle position */
+                left: 10%;
+                right: 10%;
+                height: 3px;
+                background-color: #e0e0e0;
+                z-index: 1;
+            }
+        }
+        .process-step {
+            position: relative;
+            z-index: 5;
+            background-color: white; /* Ensures content sits above the line */
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header (Standard Navigation) -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <img src="{% static 'visaapp/images/logo.png' %}" alt="Logo" class="w-14 h-14 object-contain">
+                <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+                <a href="#how-it-works" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">How It Works</a>
+                <a href="#success-stories" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Success Stories</a>
+                <a href="/blog/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Blog</a>
+                <a href="#contact" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply Now
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+            <a href="/career-counseling/" class="block text-gray-700 hover:text-[var(--color-primary)]">How It Works</a>
+            <a href="/success-stories/" class="block text-gray-700 hover:text-[var(--color-primary)]">Success Stories</a>
+            <a href="/blog/" class="block text-gray-700 hover:text-[var(--color-primary)]">Blog</a>
+            <a href="/contact/" class="block text-gray-700 hover:text-[var(--color-primary)]">Contact</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply Now</a>
+        </div>
+    </header>
+
+    <!-- Main Content: UK Spouse Visa Page -->
+    <main class="container mx-auto px-6 py-12 lg:py-16 flex-grow">
+        
+        <!-- Hero Section (UK Spouse Visa) -->
+        <div class="text-center bg-white rounded-xl p-8 lg:p-12 shadow-lg border-b-4 border-[var(--color-uk-blue)] mb-12">
+            <i class="fas fa-heart text-6xl text-[var(--color-uk-red)] mb-4"></i>
+            <h1 class="text-4xl lg:text-5xl font-extrabold text-[var(--color-primary)] mb-4">
+                UK Spouse Visa - Live with Your Partner in the UK
+            </h1>
+            <p class="text-xl text-gray-600 max-w-4xl mx-auto mb-6">
+                Simplify the complex process of bringing your spouse to the UK with our expert guidance. We assist with financial, language, and documentation requirements.
+            </p>
+            <a href="/apply/" class="inline-flex items-center bg-[var(--color-uk-red)] text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl shadow-[var(--color-uk-red)]/40">
+                <i class="fas fa-calendar-check mr-2"></i> Book Your UK Spouse Visa Consultation
+            </a>
+        </div>
+        
+        <!-- Key Eligibility Section -->
+        <section id="requirements" class="py-8">
+            <h2 class="text-3xl font-bold text-center text-[var(--color-primary)] mb-8">Key Eligibility Criteria</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                
+                <!-- Financial Requirement -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-[var(--color-accent)]">
+                    <i class="fas fa-sterling-sign text-4xl text-[var(--color-accent)] mb-3"></i>
+                    <h3 class="font-bold text-lg text-[var(--color-text)]">Financial Requirement</h3>
+                    <p class="text-sm text-gray-600 mt-2">
+                        Applicants must prove they can financially support themselves and their partner in the UK. The current minimum income requirement is **£29,000** per year (this amount is subject to change).
+                    </p>
+                </div>
+                
+                <!-- English Language Requirement -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-[var(--color-uk-blue)]">
+                    <i class="fas fa-language text-4xl text-[var(--color-uk-blue)] mb-3"></i>
+                    <h3 class="font-bold text-lg text-[var(--color-text)]">English Language Requirement</h3>
+                    <p class="text-sm text-gray-600 mt-2">
+                        Passing an approved English language test at **CEFR Level A1** or above is mandatory when applying for the visa. We guide you on approved test centres.
+                    </p>
+                </div>
+                
+                <!-- Relationship Requirement -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-[var(--color-uk-red)]">
+                    <i class="fas fa-ring text-4xl text-[var(--color-uk-red)] mb-3"></i>
+                    <h3 class="font-bold text-lg text-[var(--color-text)]">Relationship Requirement</h3>
+                    <p class="text-sm text-gray-600 mt-2">
+                        You must be legally married or in a civil partnership, or be able to provide proof of living together for at least 2 years (Genuine and Subsisting Relationship).
+                    </p>
+                </div>
+                
+            </div>
+        </section>
+        
+        <!-- Visa Process Steps Section (UK Spouse Visa Specific) -->
+        <section id="process" class="py-12 bg-white rounded-xl shadow-lg mt-12 p-8 lg:p-10">
+            <h2 class="text-3xl font-bold text-center text-[var(--color-primary)] mb-10">Our 5-Step UK Spouse Visa Process</h2>
+            
+            <div class="process-flow-grid relative flex flex-col md:grid md:grid-cols-5 gap-8">
+                
+                <!-- Step 1 -->
+                <div class="process-step text-center p-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] rounded-full text-xl font-extrabold mx-auto mb-3 shadow-md">1</div>
+                    <h4 class="font-semibold text-lg mb-1">Document Preparation</h4>
+                    <p class="text-sm text-gray-600">Organizing all financial documents, language certificates, and evidence of relationship.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="process-step text-center p-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] rounded-full text-xl font-extrabold mx-auto mb-3 shadow-md">2</div>
+                    <h4 class="font-semibold text-lg mb-1">Online Application & IHS</h4>
+                    <p class="text-sm text-gray-600">Accurate completion of the form on the UK Visas & Immigration portal and payment of the Immigration Health Surcharge (IHS).</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="process-step text-center p-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] rounded-full text-xl font-extrabold mx-auto mb-3 shadow-md">3</div>
+                    <h4 class="font-semibold text-lg mb-1">VFS / Biometrics</h4>
+                    <p class="text-sm text-gray-600">Scheduling the appointment at the VFS Global Centre, submitting biometrics, and presenting documents.</p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="process-step text-center p-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] rounded-full text-xl font-extrabold mx-auto mb-3 shadow-md">4</div>
+                    <h4 class="font-semibold text-lg mb-1">Expert Interview Prep</h4>
+                    <p class="text-sm text-gray-600">Preparing for mock interviews to confidently answer questions from the visa officer, if required.</p>
+                </div>
+                
+                <!-- Step 5 -->
+                <div class="process-step text-center p-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] rounded-full text-xl font-extrabold mx-auto mb-3 shadow-md">5</div>
+                    <h4 class="font-semibold text-lg mb-1">Visa Decision</h4>
+                    <p class="text-sm text-gray-600">Receiving the visa stamp after the final decision and guidance for travel to the UK.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <div class="text-center mt-12 bg-[var(--color-primary)] text-white p-8 rounded-xl shadow-xl">
+            <h3 class="text-3xl font-bold mb-3">Bring Your Family to the UK!</h3>
+            <p class="text-lg mb-6">Contact us today to learn more about the UK Spouse Visa requirements and start preparing your application file.</p>
+            <a href="/apply/" class="inline-flex items-center bg-[var(--color-accent)] text-[var(--color-primary)] font-bold py-3 px-10 rounded-lg transition duration-300 hover:bg-[#f9a825] transform hover:scale-105 shadow-lg">
+                <i class="fa-solid fa-people-arrows mr-2"></i> Start Your UK Visa Application
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer (Standard Footer) -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/our-process/" class="hover:underline">Our Process</a></li>
+                        <li><a href="/testimonials/" class="hover:underline">Testimonials</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions/" class="hover:underline">Terms & Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts (For Mobile Menu) -->
+    <script>
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        toggle.addEventListener("click", () => {
+            menu.classList.toggle("hidden");
+        });
+    </script>
+
+</body>
+</html> 

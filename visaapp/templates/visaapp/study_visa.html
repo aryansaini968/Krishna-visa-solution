@@ -1,0 +1,285 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Visa | Krishna Visa Solution</title>
+    <meta name="description" content="Expert consultation for Study Visas to Canada, Australia, UK, USA, and other top destinations.">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <!-- Note: I am keeping your custom CSS link path as provided in your base code -->
+    <link rel="stylesheet" href="{% static 'visaapp/css/style.css' %}">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'visaapp/images/favicon.ico' %}" type="image/x-icon">
+
+    <style>
+        /* Define your color variables here for consistency with the provided template */
+        :root {
+            --color-primary: #004d56; /* Dark Teal/Navy */
+            --color-accent: #fbbc04;  /* Amber/Yellow */
+            --color-light-bg: #f8f9fa; /* Light Gray */
+            --color-text: #343a40; /* Dark text */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+        }
+        main { flex: 1; }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header (Copied from your provided structure) -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <img src="{% static 'visaapp/images/logo.png' %}" alt="Logo" class="w-14 h-14 object-contain">
+                <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+                <a href="/career-counseling/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">How it Works</a>
+                <a href="/success-stories/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Success Stories</a>
+                <a href="/blog/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Blog</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+            <a href="/career-counseling/" class="block text-gray-700 hover:text-[var(--color-primary)]">How it Works</a>
+            <a href="/success-stories/" class="block text-gray-700 hover:text-[var(--color-primary)]">Success Stories</a>
+            <a href="/blog/" class="block text-gray-700 hover:text-[var(--color-primary)]">Blog</a>
+            <a href="/contact/" class="block text-gray-700 hover:text-[var(--color-primary)]">Contact</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply</a>
+        </div>
+    </header>
+
+    <!-- Main Content: Study Visa Page -->
+    <main class="container mx-auto px-6 py-12 lg:py-16 flex-grow">
+        
+        <!-- Hero Section -->
+        <div class="text-center bg-white rounded-xl p-8 lg:p-12 shadow-lg border-b-4 border-[var(--color-accent)] mb-12">
+            <i class="fas fa-graduation-cap text-6xl text-[var(--color-primary)] mb-4"></i>
+            <h1 class="text-4xl lg:text-5xl font-extrabold text-[var(--color-primary)] mb-4">
+                Your Journey to Global Education Starts Here
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-6">
+                Expert Guidance for **Study Visas** to your dream university. We simplify the entire process from application to successful visa filing.
+            </p>
+            <a href="/apply/" class="inline-flex items-center bg-[var(--color-primary)] text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl shadow-[var(--color-primary)]/40">
+                <i class="fas fa-arrow-alt-circle-right mr-2"></i> Start Your FREE Consultation
+            </a>
+        </div>
+        
+        <!-- Key Destinations Section -->
+        <section id="destinations" class="py-8">
+            <h2 class="text-3xl font-bold text-center text-[var(--color-primary)] mb-8">Top Study Destinations</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                
+                <!-- Destination Card -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-b-4 border-red-500">
+                    <i class="fas fa-flag text-4xl text-red-500 mb-3"></i>
+                    <h3 class="font-bold text-lg text-[var(--color-text)]">Canada</h3>
+                    <p class="text-sm text-gray-500">Fast-track visas, PR pathway.</p>
+                </div>
+                
+                <!-- Destination Card -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-b-4 border-blue-500">
+                    <i class="fas fa-flag text-4xl text-blue-500 mb-3"></i>
+                    <h3 class="font-bold text-lg text-[var(--color-text)]">Australia</h3>
+                    <p class="text-sm text-gray-500">World-class universities, great weather.</p>
+                </div>
+                
+                <!-- Destination Card -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-b-4 border-gray-700">
+                    <i class="fas fa-flag text-4xl text-gray-700 mb-3"></i>
+                    <h3 class="font-bold text-lg text-[var(--color-text)]">United Kingdom</h3>
+                    <p class="text-sm text-gray-500">Short courses, historic campuses.</p>
+                </div>
+                
+                <!-- Destination Card -->
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-b-4 border-green-600">
+                    <i class="fas fa-flag text-4xl text-green-600 mb-3"></i>
+                    <h3 class="font-bold text-lg text-[var(--color-text)]">USA</h3>
+                    <p class="text-sm text-gray-500">IVY League, diverse programs.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Visa Process Steps Section -->
+        <section id="process" class="py-12 bg-white rounded-xl shadow-lg mt-12 p-8 lg:p-10">
+            <h2 class="text-3xl font-bold text-center text-[var(--color-primary)] mb-10">Our 5-Step Study Visa Process</h2>
+            
+            <div class="relative flex flex-col md:grid md:grid-cols-5 gap-8">
+                
+                <!-- Step 1 -->
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] rounded-full text-xl font-extrabold mx-auto mb-3 shadow-md">1</div>
+                    <h4 class="font-semibold text-lg mb-1">Counselling</h4>
+                    <p class="text-sm text-gray-600">Course & University Selection.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] rounded-full text-xl font-extrabold mx-auto mb-3 shadow-md">2</div>
+                    <h4 class="font-semibold text-lg mb-1">Application</h4>
+                    <p class="text-sm text-gray-600">Filing application & securing Offer Letter.</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] rounded-full text-xl font-extrabold mx-auto mb-3 shadow-md">3</div>
+                    <h4 class="font-semibold text-lg mb-1">Financial Prep</h4>
+                    <p class="text-sm text-gray-600">Guidance on funds and documentation.</p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] rounded-full text-xl font-extrabold mx-auto mb-3 shadow-md">4</div>
+                    <h4 class="font-semibold text-lg mb-1">Visa Filing</h4>
+                    <p class="text-sm text-gray-600">Expert document compilation & submission.</p>
+                </div>
+                
+                <!-- Step 5 -->
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-primary)] rounded-full text-xl font-extrabold mx-auto mb-3 shadow-md">5</div>
+                    <h4 class="font-semibold text-lg mb-1">Pre-Departure</h4>
+                    <p class="text-sm text-gray-600">Travel and settlement support.</p>
+                </div>
+            </div>
+            
+            <!-- Optional divider line for flow (mobile hidden) -->
+            <div class="hidden md:block absolute top-[140px] left-0 right-0 h-1 bg-gray-200"></div>
+
+        </section>
+        
+        <!-- CTA Section -->
+        <div class="text-center mt-12 bg-[var(--color-primary)] text-white p-8 rounded-xl shadow-xl">
+            <h3 class="text-3xl font-bold mb-3">Ready to Study Abroad?</h3>
+            <p class="text-lg mb-6">Talk to our Study Visa experts today and take the first step towards your future.</p>
+            <a href="/apply/" class="inline-flex items-center bg-[var(--color-accent)] text-[var(--color-primary)] font-bold py-3 px-10 rounded-lg transition duration-300 hover:bg-[#f9a825] transform hover:scale-105 shadow-lg">
+                <i class="fa-solid fa-plane-departure mr-2"></i> Apply Now for Study Visa
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer (Copied from your provided structure) -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/our-process/" class="hover:underline">Process</a></li>
+                        <li><a href="/testimonials/" class="hover:underline">Testimonials</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions/" class="hover:underline">Terms & Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button (Copied from your provided structure) -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts (For Mobile Menu) -->
+    <script>
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        toggle.addEventListener("click", () => {
+            menu.classList.toggle("hidden");
+        });
+    </script>
+
+</body>
+</html>

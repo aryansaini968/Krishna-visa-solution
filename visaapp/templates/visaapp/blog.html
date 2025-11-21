@@ -1,0 +1,314 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Latest Visa and Immigration News | Krishna Visa Solution</title>
+    <meta name="description" content="Read the latest news, guides, and tips on study visa, immigration, and global education from Krishna Visa Solution experts.">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <!-- Note: Assuming 'visaapp/css/style.css' is present as per your base template -->
+    <link rel="stylesheet" href="{% static 'visaapp/css/style.css' %}">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'visaapp/images/favicon.ico' %}" type="image/x-icon">
+
+    <style>
+        /* Define your color variables for consistency */
+        :root {
+            --color-primary: #004d56; /* Dark Teal/Navy */
+            --color-accent: #fbbc04; /* Amber/Yellow */
+            --color-light-bg: #f8f9fa; /* Light Gray */
+            --color-text: #343a40; /* Dark text */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+        }
+        main { flex: 1; }
+
+        /* Floating WhatsApp Button Style */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+
+        /* Blog Card Custom Style */
+        .blog-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            border-radius: 12px;
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .blog-card img {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header (Copied from your provided structure) -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <img src="{% static 'visaapp/images/logo.png' %}" alt="Logo" class="w-14 h-14 object-contain">
+                <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+                <a href="/career-counseling/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">How it Works</a>
+                <a href="/success-stories/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Success Stories</a>
+                <a href="/blog/" class="text-[var(--color-primary)] font-bold">Blog</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+            <a href="/career-counseling/" class="block text-gray-700 hover:text-[var(--color-primary)]">How it Works</a>
+            <a href="/success-stories/" class="block text-gray-700 hover:text-[var(--color-primary)]">Success Stories</a>
+            <a href="/blog/" class="block font-bold text-[var(--color-primary)]">Blog</a>
+            <a href="/contact/" class="block text-gray-700 hover:text-[var(--color-primary)]">Contact</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply</a>
+        </div>
+    </header>
+
+    <!-- Main Content: Blog Page -->
+    <main class="container mx-auto px-6 py-12 lg:py-16 flex-grow">
+        
+        <!-- Hero/Header Section for Blog -->
+        <header class="text-center mb-12 bg-white rounded-xl p-8 lg:p-10 shadow-lg border-b-4 border-[var(--color-accent)]">
+            <i class="fas fa-newspaper text-5xl text-[var(--color-primary)] mb-4"></i>
+            <h1 class="mt-2 text-4xl font-extrabold text-[var(--color-primary)] sm:text-5xl">
+                Our Blog: Insights and Updates
+            </h1>
+            <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                Stay informed with the latest visa policy changes, study tips, and immigration trends from our experts.
+            </p>
+        </header>
+
+        <!-- Blog Posts Grid -->
+        <section id="latest-posts" class="py-8">
+            <h2 class="text-3xl font-bold text-center text-[var(--color-primary)] mb-10">Latest Articles</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Blog Post 1: Canada Express Entry -->
+                <article class="blog-card">
+                    <a href="/blog/post/1/">
+                        <img src="https://placehold.co/800x450/004d56/ffffff?text=Canada+Visa+Update" alt="A laptop showing Canadian visa documents" loading="lazy">
+                    </a>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <span class="text-sm font-semibold text-[var(--color-accent)] uppercase tracking-wide">Canada</span>
+                            <h3 class="mt-2 text-xl font-bold text-[var(--color-text)] leading-snug">
+                                <a href="/blog/post/1/" class="hover:text-[var(--color-primary)] transition duration-200">
+                                    The Future of Express Entry: Changes You Need to Know in 2025
+                                </a>
+                            </h3>
+                            <p class="mt-3 text-gray-600 text-base line-clamp-3">
+                                Canada's immigration system is constantly evolving. Our experts break down the recent and upcoming changes to the Express Entry Comprehensive Ranking System (CRS) for potential immigrants.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i> 5 min read</span>
+                            <a href="/blog/post/1/" class="text-[var(--color-primary)] font-semibold hover:underline">Read More <i class="fas fa-arrow-right ml-1 text-sm"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Post 2: UK Student Visa Tips -->
+                <article class="blog-card">
+                    <a href="/blog/post/2/">
+                        <img src="https://placehold.co/800x450/4f46e5/ffffff?text=UK+Study+Tips" alt="A UK university campus view" loading="lazy">
+                    </a>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <span class="text-sm font-semibold text-indigo-500 uppercase tracking-wide">Study Visa</span>
+                            <h3 class="mt-2 text-xl font-bold text-[var(--color-text)] leading-snug">
+                                <a href="/blog/post/2/" class="hover:text-[var(--color-primary)] transition duration-200">
+                                    Top 5 Mistakes to Avoid in Your UK Student Visa Application
+                                </a>
+                            </h3>
+                            <p class="mt-3 text-gray-600 text-base line-clamp-3">
+                                Applying for a UK student visa can be tricky. Learn about the five most common errors applicants make and how you can ensure a flawless submission.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i> 7 min read</span>
+                            <a href="/blog/post/2/" class="text-[var(--color-primary)] font-semibold hover:underline">Read More <i class="fas fa-arrow-right ml-1 text-sm"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Post 3: Financial Planning for Australia PR -->
+                <article class="blog-card">
+                    <a href="/blog/post/3/">
+                        <img src="https://placehold.co/800x450/065f46/ffffff?text=Australian+Money+Planning" alt="A person reviewing financial documents for Australia" loading="lazy">
+                    </a>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <span class="text-sm font-semibold text-green-600 uppercase tracking-wide">Australia</span>
+                            <h3 class="mt-2 text-xl font-bold text-[var(--color-text)] leading-snug">
+                                <a href="/blog/post/3/" class="hover:text-[var(--color-primary)] transition duration-200">
+                                    Financial Requirements for Australian Permanent Residency: A Comprehensive Guide
+                                </a>
+                            </h3>
+                            <p class="mt-3 text-gray-600 text-base line-clamp-3">
+                                Understanding the financial proof required for Australian PR is crucial. We detail the necessary funds, acceptable assets, and documentation.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i> 10 min read</span>
+                            <a href="/blog/post/3/" class="text-[var(--color-primary)] font-semibold hover:underline">Read More <i class="fas fa-arrow-right ml-1 text-sm"></i></a>
+                        </div>
+                    </div>
+                </article>
+                
+            </div>
+            
+            <!-- Pagination Placeholder -->
+            <div class="mt-12 flex justify-center space-x-2">
+                <a href="#" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition duration-150"><i class="fas fa-arrow-left"></i> Previous</a>
+                <span class="px-4 py-2 bg-[var(--color-primary)] text-white rounded-lg font-bold">1</span>
+                <a href="#" class="px-4 py-2 bg-white text-gray-700 rounded-lg hover:bg-gray-100 transition duration-150 border">2</a>
+                <a href="#" class="px-4 py-2 bg-white text-gray-700 rounded-lg hover:bg-gray-100 transition duration-150 border">3</a>
+                <a href="#" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition duration-150">Next <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+        </section>
+        
+        <!-- CTA Section -->
+        <div class="text-center mt-12 bg-[var(--color-primary)] text-white p-8 rounded-xl shadow-xl">
+            <h3 class="text-3xl font-bold mb-3">Have a Visa Question?</h3>
+            <p class="text-lg mb-6">Our experts are here to help you navigate complex immigration rules. Get personalized advice today.</p>
+            <a href="/apply/" class="inline-flex items-center bg-[var(--color-accent)] text-[var(--color-primary)] font-bold py-3 px-10 rounded-lg transition duration-300 hover:bg-[#f9a825] transform hover:scale-105 shadow-lg">
+                <i class="fa-solid fa-comments mr-2"></i> Book a FREE Consultation
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer (Copied from your provided structure) -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/our-process/" class="hover:underline">Process</a></li>
+                        <li><a href="/testimonials/" class="hover:underline">Testimonials</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions/" class="hover:underline">Terms & Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button (Copied from your provided structure) -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts (For Mobile Menu) -->
+    <script>
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        toggle.addEventListener("click", () => {
+            menu.classList.toggle("hidden");
+        });
+    </script>
+
+</body>
+</html>

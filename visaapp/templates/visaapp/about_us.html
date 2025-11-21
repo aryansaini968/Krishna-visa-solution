@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Krishna Visa Solution: Global Immigration Experts</title>
+    <meta name="description" content="Learn about the mission, vision, and core values of Krishna Visa Solution, your trusted partner for UK, Canada, and Australian visa applications.">
+
+    <!-- Tailwind CSS CDN and Font Setup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Consistent Color Variables */
+        :root {
+            --color-primary: #004d56; /* Dark Teal/Navy (Brand Main) */
+            --color-accent: #fbbc04;  /* Amber/Yellow (Brand Accent) */
+            --color-light-bg: #f8f9fa; /* Light Gray */
+            --color-text: #343a40; /* Dark text */
+            --color-secondary: #008751; /* UK Theme - Green - Used for accents */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+        main { flex: 1; }
+
+        /* Icon Styling for the values section */
+        .value-card i {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .value-card:hover i {
+            color: var(--color-accent);
+            transform: scale(1.1);
+        }
+        
+        /* WhatsApp Button style */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- HEADER (Navigation bar) -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <!-- Placeholder Logo -->
+                <img src="/static/visaapp/images/logo.png" onerror="this.onerror=null; this.src='https://placehold.co/56x56/004d56/fbbc04?text=Logo';" alt="Logo" class="w-14 h-14 object-contain rounded-lg">
+                <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <!-- Links updated to point to non-existent pages for typical structure -->
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+                <a href="/about-us/" class="text-[var(--color-primary)] font-bold border-b-2 border-[var(--color-accent)] pb-1">About Us</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+            <a href="/about-us/" class="block text-[var(--color-primary)] font-bold">About Us</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply</a>
+        </div>
+    </header>
+    <!-- End Header -->
+
+    <!-- Main Content: About Us Page -->
+    <main class="flex-grow">
+        
+        <!-- About Hero Section -->
+        <section class="py-16 bg-[var(--color-primary)] text-white">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <h1 id="about" class="text-5xl lg:text-6xl font-extrabold mb-4 text-[var(--color-accent)]">
+                    About Krishna Visa Solution
+                </h1>
+                <p class="text-xl lg:text-2xl max-w-3xl mx-auto font-light">
+                    Your trusted compass in the journey of global migration. We turn complex visa processes into clear pathways for success.
+                </p>
+                <div class="mt-8 flex justify-center">
+                    <!-- Logo centered, using the requested placeholder logic -->
+                    <img src="/static/visaapp/images/logo.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/fbbc04/004d56?text=KVS';" alt="Krishna Visa Solution Logo" class="w-24 h-24 object-contain rounded-full border-4 border-white shadow-xl">
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="py-16 bg-white">
+            <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-bold text-[var(--color-primary)] border-b-4 border-[var(--color-accent)] inline-block pb-1">Our Mission</h2>
+                    <p class="text-lg text-gray-700">
+                        Our primary mission is to empower individuals and families to achieve their dreams of living, working, or studying abroad. We are committed to providing **accurate, ethical, and efficient visa solutions** by staying ahead of constantly changing immigration laws and policies across the globe.
+                    </p>
+                    <p class="text-lg text-gray-700">
+                        We aim to minimize the stress and uncertainty typically associated with visa applications, offering personalized support from initial assessment to final approval.
+                    </p>
+                </div>
+
+                <div class="space-y-6 bg-[var(--color-light-bg)] p-8 rounded-xl shadow-lg border-t-4 border-[var(--color-accent)]">
+                    <h2 class="text-3xl font-bold text-[var(--color-primary)]">Our Vision</h2>
+                    <p class="text-lg font-semibold text-gray-800 flex items-start space-x-3">
+                        <i class="fas fa-bullseye text-[var(--color-secondary)] text-2xl mt-1"></i>
+                        <span>To be recognized as the **leading and most trusted visa consultancy** in India for global mobility, known for our 100% commitment to client success and regulatory compliance.</span>
+                    </p>
+                    <p class="text-lg font-semibold text-gray-800 flex items-start space-x-3">
+                        <i class="fas fa-hands-helping text-[var(--color-secondary)] text-2xl mt-1"></i>
+                        <span>To build a world where geographical borders are not barriers to individual potential and career growth.</span>
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Core Values Section -->
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="text-4xl font-extrabold text-center text-[var(--color-primary)] mb-12">Why Choose Krishna Visa Solution?</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Value 1: Expertise -->
+                    <div class="value-card bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-[var(--color-primary)]">
+                        <i class="fas fa-graduation-cap text-4xl text-[var(--color-primary)] mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Unmatched Expertise</h3>
+                        <p class="text-gray-600">Our team comprises experienced immigration specialists who are deeply familiar with the nuances of UK, Canadian, and Australian points-based systems. We provide accurate advice, minimizing risk and maximizing your chances of approval.</p>
+                    </div>
+
+                    <!-- Value 2: Transparency -->
+                    <div class="value-card bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-[var(--color-primary)]">
+                        <i class="fas fa-handshake-alt text-4xl text-[var(--color-primary)] mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Total Transparency</h3>
+                        <p class="text-gray-600">From fee structures to application progress and potential challenges, we believe in complete honesty. You will always know the status and strategy behind your application, with no hidden surprises.</p>
+                    </div>
+
+                    <!-- Value 3: Personalized Service -->
+                    <div class="value-card bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 border-t-4 border-[var(--color-primary)]">
+                        <i class="fas fa-user-check text-4xl text-[var(--color-primary)] mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Client-Centric Approach</h3>
+                        <p class="text-gray-600">Your profile is unique, and so is our strategy. We don't use cookie-cutter solutions; instead, we craft a personalized visa strategy that aligns perfectly with your qualifications, career goals, and family situation.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        
+
+    </main>
+    <!-- End Main Content -->
+
+    <!-- FOOTER (Consistent with previous file) -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'home' %}" class="hover:underline">Home</a></li>
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/about-us/" class="hover:underline">About Us</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions/" class="hover:underline">Terms & Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp" 
+            class="w-full h-full flex items-center justify-center">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle functionality
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        if (toggle && menu) {
+            toggle.addEventListener("click", () => {
+                menu.classList.toggle("hidden");
+            });
+        }
+    </script>
+
+</body>
+</html>

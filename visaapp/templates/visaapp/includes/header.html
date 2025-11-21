@@ -1,0 +1,31 @@
+{% load static %}
+<header class="navbar-sticky">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <!-- Logo -->
+                <img src="{% static 'visaapp/images/logo.png' %}" alt="Logo" width="100" height="100">
+                <span class="h4 mb-0 fw-bold" style="color: var(--color-primary);">Krishna Visa Solution</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"><i class="fas fa-bars"></i></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/our-services/">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/career-counseling/">How it Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/success-stories/">Success Stories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/blog/">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact/">Contact</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-accent btn-sm" href="/apply/" role="button">
+                            <i class="fas fa-paper-plane me-1"></i> Apply
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

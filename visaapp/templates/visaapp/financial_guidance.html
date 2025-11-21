@@ -1,0 +1,336 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial & Documentation Guidance | Krishna Visa Solution</title>
+    <meta name="description" content="Detailed guidance on UK Spouse Visa financial requirements (£29,000) and the essential documentation checklist.">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS (Assuming style.css exists) -->
+    <link rel="stylesheet" href="{% static 'visaapp/css/style.css' %}">
+
+    <style>
+        /* Color Variables */
+        :root {
+            --color-primary: #004d56; /* Deep Teal/Navy */
+            --color-accent: #fbbc04;  /* Amber/Yellow */
+            --color-light-bg: #f8f9fa; /* Light Grey */
+            --color-text: #343a40; /* Dark Text */
+            --color-uk-red: #C8102E; /* UK Flag Red */
+            --color-uk-blue: #012169; /* UK Flag Blue */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+        }
+        main { flex: 1; }
+        .card-header {
+            border-bottom: 3px solid var(--color-accent);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Improved and Standard Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-xl">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-4">
+            
+            <!-- Logo and Brand Name -->
+            <a href="{% url 'home' %}" class="flex items-center space-x-3 group">
+                <img src="{% static 'visaapp/images/logo.png' %}" onerror="this.onerror=null;this.src='https://placehold.co/56x56/004d56/ffffff?text=KVS';" alt="Krishna Visa Solution Logo" class="w-12 h-12 object-contain rounded-full shadow-md transition-transform duration-300 group-hover:scale-105">
+                <span class="text-xl sm:text-2xl font-extrabold text-[var(--color-primary)] transition-colors duration-300 group-hover:text-gray-800">
+                    Krishna Visa Solution
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-accent)] hover:underline font-medium transition duration-200">Home</a>
+                <a href="/financial-guidance/" class="text-gray-700 hover:text-[var(--color-accent)] hover:underline font-medium transition duration-200">Financial Guidance</a>
+                <a href="/documentation/" class="text-gray-700 hover:text-[var(--color-accent)] hover:underline font-medium transition duration-200">Documentation</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-accent)] hover:underline font-medium transition duration-200">Contact</a>
+                
+                <!-- CTA Button -->
+                <a href="/apply/" class="flex items-center bg-[var(--color-accent)] hover:bg-[#ffc107] text-[var(--color-primary)] font-bold px-6 py-2.5 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-paper-plane mr-2"></i> Apply Now
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-3xl p-2 rounded-lg hover:bg-gray-100 transition">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden flex-col bg-gray-50 border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-800 font-semibold hover:bg-gray-200 p-2 rounded transition">Home</a>
+            <a href="/financial-guidance/" class="block text-gray-800 font-semibold hover:bg-gray-200 p-2 rounded transition">Financial Guidance</a>
+            <a href="/documentation/" class="block text-gray-800 font-semibold hover:bg-gray-200 p-2 rounded transition">Documentation</a>
+            <a href="/contact/" class="block text-gray-800 font-semibold hover:bg-gray-200 p-2 rounded transition">Contact</a>
+            <a href="/apply/" class="block bg-[var(--color-primary)] text-white text-center py-3 rounded-full font-bold mt-4 hover:bg-gray-800 transition">Apply Now</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12 lg:py-16 flex-grow">
+        
+        <!-- Hero Section -->
+        <div class="text-center bg-white rounded-xl p-8 lg:p-12 shadow-lg border-b-4 border-[var(--color-uk-red)] mb-12">
+            <i class="fas fa-file-invoice-dollar text-6xl text-[var(--color-primary)] mb-4"></i>
+            <h1 class="text-3xl lg:text-4xl font-extrabold text-[var(--color-primary)] mb-4">
+                UK Spouse Visa: Financial and Documentation Guidance
+            </h1>
+            <p class="text-lg text-gray-600 max-w-4xl mx-auto">
+                Understanding the financial threshold and compiling the correct documents are the most critical steps. We provide clear, step-by-step guidance for assured success.
+            </p>
+        </div>
+        
+        <!-- Financial Guidance Section -->
+        <section id="financial" class="py-8">
+            <h2 class="text-3xl font-bold text-center text-[var(--color-primary)] mb-8 border-b-2 border-gray-200 pb-3">
+                Financial Requirement (Minimum Income Threshold)
+            </h2>
+            <div class="bg-white rounded-xl shadow-lg p-6 lg:p-10">
+                <div class="flex items-center bg-gray-50 p-4 rounded-lg border-l-4 border-[var(--color-accent)] mb-6">
+                    <i class="fas fa-money-bill-wave text-3xl text-[var(--color-accent)] mr-4"></i>
+                    <div>
+                        <p class="text-2xl font-bold text-[var(--color-uk-blue)]">Current Requirement: £29,000</p>
+                        <p class="text-sm text-gray-600">The minimum gross annual income required by the UK Home Office is **£29,000** (subject to change by UKVI).</p>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold text-[var(--color-primary)] mb-4">Acceptable Sources of Income:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Source 1: Employment -->
+                    <div class="p-4 border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition">
+                        <h4 class="font-semibold text-lg text-[var(--color-uk-blue)] mb-2">1. Income from Employment (Category A & B)</h4>
+                        <ul class="list-disc list-inside text-gray-700 text-sm space-y-1">
+                            <li>Income from the continuous employment of the sponsor or applicant, in the UK or abroad.</li>
+                            <li>6 months of payslips and corresponding bank statements required (Category A).</li>
+                            <li>For employment less than 6 months, Category B rules apply.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Source 2: Cash Savings -->
+                    <div class="p-4 border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition">
+                        <h4 class="font-semibold text-lg text-[var(--color-uk-blue)] mb-2">2. Cash Savings</h4>
+                        <p class="text-sm mb-1">Savings above **£16,000** can be used to meet the threshold.</p>
+                        <ul class="list-disc list-inside text-gray-700 text-sm space-y-1">
+                            <li>Savings must have been held for at least 6 months.</li>
+                            <li>Formula: (Total Savings - £16,000) $\div$ 2.5 = Amount counted towards income.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Source 3: Non-Employment Income -->
+                    <div class="p-4 border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition">
+                        <h4 class="font-semibold text-lg text-[var(--color-uk-blue)] mb-2">3. Non-Employment Income</h4>
+                        <ul class="list-disc list-inside text-gray-700 text-sm space-y-1">
+                            <li>Income from rental property, shares, and dividends.</li>
+                            <li>Maintenance payments or UK government benefits (in specific circumstances).</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Source 4: Self-Employment -->
+                    <div class="p-4 border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition">
+                        <h4 class="font-semibold text-lg text-[var(--color-uk-blue)] mb-2">4. Self-Employment / Company Director</h4>
+                        <p class="text-sm text-gray-700">This route is highly complex and usually requires submitting $1$ to $2$ years of full business accounts and tax returns. Expert guidance is essential here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Documentation Checklist Section -->
+        <section id="documentation" class="py-12">
+            <h2 class="text-3xl font-bold text-center text-[var(--color-primary)] mb-8 border-b-2 border-gray-200 pb-3">
+                Essential Documentation Checklist
+            </h2>
+            <div class="bg-white rounded-xl shadow-lg p-6 lg:p-10">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Column 1: Applicant (Visa Holder) Documents -->
+                    <div class="p-4 border rounded-lg border-l-4 border-[var(--color-accent)]">
+                        <h3 class="card-header font-extrabold text-xl text-[var(--color-text)]">1. Applicant's Documents</h3>
+                        <ul class="list-none text-gray-700 space-y-2 text-sm">
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Current Passport (all pages)</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Previous Passports (if applicable)</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> TB Certificate (if required)</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Approved English Language Test (A1/A2/B1)</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Biometric Appointment Confirmation</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Column 2: Sponsor (UK Partner) Documents -->
+                    <div class="p-4 border rounded-lg border-l-4 border-[var(--color-uk-blue)]">
+                        <h3 class="card-header font-extrabold text-xl text-[var(--color-text)]">2. Sponsor's Documents</h3>
+                        <ul class="list-none text-gray-700 space-y-2 text-sm">
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Proof of UK Status (Passport/BRP)</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Financial Documents (Payslips/Statements)</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> P60s or Tax Returns (if self-employed)</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Proof of Accommodation (Rent/Mortgage)</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Letter of Employment (confirming salary/role)</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Column 3: Relationship Documents -->
+                    <div class="p-4 border rounded-lg border-l-4 border-[var(--color-uk-red)]">
+                        <h3 class="card-header font-extrabold text-xl text-[var(--color-text)]">3. Proof of Relationship (Genuine and Subsisting)</h3>
+                        <ul class="list-none text-gray-700 space-y-2 text-sm">
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Marriage/Civil Partnership Certificate (Original)</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Communication History (WhatsApp, Email, Calls)</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Travel Tickets and Photos of time spent together</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Joint bank accounts or joint bills (if applicable)</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> Proof of shared responsibilities or future plans</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+                
+                <div class="mt-8 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <p class="font-semibold text-gray-700 flex items-start">
+                        <i class="fas fa-exclamation-triangle text-yellow-500 mt-1 mr-2"></i>
+                        Note: Documents that are not in English or Welsh must be accompanied by a certified English translation. We can guide you on translation services.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <div class="text-center mt-12 bg-[var(--color-primary)] text-white p-8 rounded-xl shadow-xl">
+            <h3 class="text-3xl font-bold mb-3">Don't Risk a Refusal!</h3>
+            <p class="text-lg mb-6">Financial documents and proof of relationship are the main causes of refusal. Book a consultation for document check.</p>
+            <a href="/apply/" class="inline-flex items-center bg-[var(--color-accent)] text-[var(--color-primary)] font-bold py-3 px-10 rounded-lg transition duration-300 hover:bg-[#f9a825] transform hover:scale-105 shadow-lg">
+                <i class="fa-solid fa-file-signature mr-2"></i> Schedule Document Review
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer (Standard Footer) -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Information -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, Pin 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/our-process/" class="hover:underline">Our Process</a></li>
+                        <li><a href="/testimonials/" class="hover:underline">Testimonials</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions/" class="hover:underline">Terms and Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter and Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Script (for mobile menu) -->
+    <script>
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        toggle.addEventListener("click", () => {
+            // Toggles the button between bars and cross icon
+            const icon = toggle.querySelector('i');
+            menu.classList.toggle("hidden");
+            if (menu.classList.contains("hidden")) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+            } else {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-times");
+            }
+        });
+        
+        // Closes the mobile menu after clicking a menu item
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                document.getElementById('menu-toggle').querySelector('i').classList.remove("fa-times");
+                document.getElementById('menu-toggle').querySelector('i').classList.add("fa-bars");
+            });
+        });
+    </script>
+
+</body>
+</html>

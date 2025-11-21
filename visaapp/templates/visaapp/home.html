@@ -1,0 +1,596 @@
+{% load static %}
+{% include 'visaapp/includes/header.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Visa Solution — Trusted Immigration Consultants</title>
+    <meta name="description" content="Fast, trusted, and transparent visa and immigration guidance for Canada, Australia, UK, and more. Book your free consultation today.">
+    <meta property="og:title" content="Krishna Visa Solution | Visa & Immigration Experts">
+    <meta property="og:description" content="Study, Work, and Permanent Residency guidance. Personalized plans, transparent fees.">
+    <meta property="og:image" content="/static/visaapp/images/logo.png">
+    <meta property="og:url" content="https://yourwebsite.com/">
+
+    <!-- Google Fonts: Inter -->
+    <!-- <img src="{% static 'visaapp/images/hero.jpg' %}" alt="Hero Image" class="img-fluid"> -->
+    <link rel="icon" type="image/png" href="{% static 'visaapp/images/logo.png' %}">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="icon" href="{% static 'visaapp/images/favicon.ico' %}" type="image/x-icon">
+
+    <!-- Bootstrap 5.3 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'visaapp/css/style.css' %}">
+
+</head>
+<body>
+
+    <!-- JSON-LD Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Krishna Visa Solution",
+      "url": "https://yourwebsite.com/",
+      "logo": "/static/visaapp/images/logo.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-XXXXXXXXXX",
+        "contactType": "customer service",
+        "areaServed": "IN"
+      }
+    }
+    </script>
+    
+    <!-- Top Bar -->
+    <div class="top-bar d-none d-md-block">
+        <div class="container">
+            <div class="d-flex justify-content-between">
+                <div class="info-left">
+                    <span class="me-4"><i class="fas fa-phone-alt me-1"></i> Call Us: <a href="tel:+91XXXXXXXXXX">+91-XXXXXXXXXX</a></span>
+                    <span><i class="far fa-clock me-1"></i> Business Hours: Mon - Sat, 9:00 AM - 6:00 PM</span>
+                </div>
+                <div class="info-right">
+                    <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20a%20free%20consultation%20with%20Krishna%20Visa%20Solution." target="_blank" aria-label="WhatsApp Us">
+                        <i class="fab fa-whatsapp me-1"></i> WhatsApp Quick Link
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <main>
+        <!-- Hero / Above the fold -->
+        <section class="hero-section">
+            <div class="container text-center">
+                <h1 class="hero-headline text-shadow mb-3">
+                    Visa & Immigration Solutions — Fast. Trusted. Transparent.
+                </h1>
+                <p class="hero-subheading text-shadow">
+                    Study, Work, and Permanent Residency guidance for Canada, Australia, UK & more.
+                </p>
+                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mb-5">
+                    <a href="/apply/" class="btn btn-accent btn-lg text-uppercase fw-bold" role="button">
+                        Book Free Consultation →
+                    </a>
+                    <a href="/quick-enquiry/" class="btn btn-primary btn-lg" role="button">
+                        Check Eligibility
+                    </a>
+                </div>
+
+                <!-- Trust Badges Row -->
+                <div class="row justify-content-center trust-badges">
+                    <div class="col-4 col-md-3 badge-item p-2">
+                        <i class="fas fa-shield-alt"></i> Verified Consultants
+                    </div>
+                    <div class="col-4 col-md-3 badge-item p-2">
+                        <i class="fas fa-star"></i> 1000+ Success Stories
+                    </div>
+                    <div class="col-4 col-md-3 badge-item p-2">
+                        <i class="fas fa-handshake"></i> Free First Consultation
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Overview (Cards) -->
+        <section id="services" class="py-5 py-md-5">
+            <div class="container">
+                <h2 class="text-center section-title fw-bold mb-2" style="color: var(--color-primary);">Our Core Services</h2>
+                <p class="text-center text-muted mb-5">Personalized pathway for your global aspirations.</p>
+
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <!-- Service Card 1 -->
+                    <div class="col">
+                        <div class="card h-100 p-4 text-center">
+                            <div class="mb-3"><i class="fas fa-graduation-cap fa-2x" style="color: var(--color-accent);"></i></div>
+                            <h5 class="card-title fw-bold" style="color: var(--color-primary);">Study Visa</h5>
+                            <p class="card-text text-muted">Comprehensive guidance for international student applications.</p>
+                            <a href="/study-visa/" class="mt-auto btn btn-link" style="color: var(--color-primary);">Learn More →</a>
+                        </div>
+                    </div>
+                    <!-- Service Card 2 -->
+                    <div class="col">
+                        <div class="card h-100 p-4 text-center">
+                            <div class="mb-3"><i class="fas fa-briefcase fa-2x" style="color: var(--color-accent);"></i></div>
+                            <h5 class="card-title fw-bold" style="color: var(--color-primary);">Work Visa</h5>
+                            <p class="card-text text-muted">Securing employment permits and work authorizations abroad.</p>
+                            <a href="/work-visa/" class="mt-auto btn btn-link" style="color: var(--color-primary);">Learn More →</a>
+                        </div>
+                    </div>
+                    <!-- Service Card 3 -->
+                    <div class="col">
+                        <div class="card h-100 p-4 text-center">
+                            <div class="mb-3"><i class="fas fa-users fa-2x" style="color: var(--color-accent);"></i></div>
+                            <h5 class="card-title fw-bold" style="color: var(--color-primary);">PR / Skilled Migration</h5>
+                            <p class="card-text text-muted">Expert assistance for permanent residency applications in top countries.</p>
+                            <a href="/pr-migration/" class="mt-auto btn btn-link" style="color: var(--color-primary);">Learn More →</a>
+                        </div>
+                    </div>
+                    <!-- Service Card 4 -->
+                    <div class="col">
+                        <div class="card h-100 p-4 text-center">
+                            <div class="mb-3"><i class="fas fa-home fa-2x" style="color: var(--color-accent);"></i></div>
+                            <h5 class="card-title fw-bold" style="color: var(--color-primary);">Family Visa</h5>
+                            <p class="card-text text-muted">Reuniting families through seamless sponsorship and dependent visas.</p>
+                            <a href="/family-visa/" class="mt-auto btn btn-link" style="color: var(--color-primary);">Learn More →</a>
+                        </div>
+                    </div>
+                    <!-- Service Card 5 -->
+                    <div class="col">
+                        <div class="card h-100 p-4 text-center">
+                            <div class="mb-3"><i class="fas fa-plane fa-2x" style="color: var(--color-accent);"></i></div>
+                            <h5 class="card-title fw-bold" style="color: var(--color-primary);">Tourist Visa</h5>
+                            <p class="card-text text-muted">Hassle-free short-term visa processing for leisure travel.</p>
+                            <a href="/tourist-visa/" class="mt-auto btn btn-link" style="color: var(--color-primary);">Learn More →</a>
+                        </div>
+                    </div>
+                    <!-- Service Card 6 -->
+                    <div class="col">
+                        <div class="card h-100 p-4 text-center">
+                            <div class="mb-3"><i class="fas fa-gavel fa-2x" style="color: var(--color-accent);"></i></div>
+                            <h5 class="card-title fw-bold" style="color: var(--color-primary);">Visa Appeals</h5>
+                            <p class="card-text text-muted">Professional support for challenging visa rejections and appeals.</p>
+                            <a href="/visa-appeals/" class="mt-auto btn btn-link" style="color: var(--color-primary);">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it Works (3-step process) -->
+        <section id="how-it-works" class="py-5 py-md-5 bg-white">
+            <div class="container">
+                <h2 class="text-center section-title fw-bold mb-2" style="color: var(--color-primary);">Our Simple 3-Step Process</h2>
+                <p class="text-center text-muted mb-5">Your journey to a new country starts here.</p>
+
+                <div class="row text-center justify-content-center">
+                    <!-- Step 1 -->
+                    <div class="col-md-4 mb-4 step-item">
+                        <div class="step-icon">1</div>
+                        <h4 class="fw-bold" style="color: var(--color-primary);">Free Consultation</h4>
+                        <p class="text-muted">Discuss your goals, eligibility, and best pathway with our expert advisors.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="col-md-4 mb-4 step-item">
+                        <div class="step-icon">2</div>
+                        <h4 class="fw-bold" style="color: var(--color-primary);">Document Preparation</h4>
+                        <p class="text-muted">We handle detailed paperwork, ensuring compliance and timely submission.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="col-md-4 mb-4 step-item">
+                        <div class="step-icon">3</div>
+                        <h4 class="fw-bold" style="color: var(--color-primary);">Application & Follow-up</h4>
+                        <p class="text-muted">Submit the application and manage all communication until your visa is approved.</p>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="/quick-enquiry/" class="btn btn-primary btn-lg">Start Now</a>
+                </div>
+            </div>
+        </section>
+
+<!-- Featured Destinations & Trust Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Why Choose Section -->
+            <div class="col-lg-7">
+                <h2 class="section-title fw-bold mb-4 text-primary">Why Choose Krishna Visa Solution?</h2>
+                <ul class="list-unstyled">
+                    <li class="d-flex align-items-start mb-3">
+                        <i class="fas fa-check-circle fa-2x me-3 text-success"></i>
+                        <div>
+                            <h5 class="fw-bold text-primary">Licensed Advisors</h5>
+                            <p class="text-muted mb-0">All cases are handled by officially licensed and experienced immigration consultants.</p>
+                        </div>
+                    </li>
+                    <li class="d-flex align-items-start mb-3">
+                        <i class="fas fa-rupee-sign fa-2x me-3 text-success"></i>
+                        <div>
+                            <h5 class="fw-bold text-primary">Transparent, Fixed Fees</h5>
+                            <p class="text-muted mb-0">No hidden charges or last-minute costs. Clear pricing structure from day one.</p>
+                        </div>
+                    </li>
+                    <li class="d-flex align-items-start mb-3">
+                        <i class="fas fa-tachometer-alt fa-2x me-3 text-success"></i>
+                        <div>
+                            <h5 class="fw-bold text-primary">Fast Processing</h5>
+                            <p class="text-muted mb-0">Optimized processes to ensure the fastest possible application turnaround.</p>
+                        </div>
+                    </li>
+                    <li class="d-flex align-items-start mb-3">
+                        <i class="fas fa-user-check fa-2x me-3 text-success"></i>
+                        <div>
+                            <h5 class="fw-bold text-primary">Personalized Plans</h5>
+                            <p class="text-muted mb-0">Tailored visa strategies that fit your unique background and future goals.</p>
+                        </div>
+                    </li>
+                </ul>
+
+        
+            <!-- Partner Logos -->
+            <div class="mt-4">
+                <p class="fw-bold text-muted mb-2">Proudly partnering with leading institutions worldwide:</p>
+                <div class="d-flex flex-wrap align-items-center">
+                    <img src="{% static 'visaapp/images/partner1.png' %}" alt="Partner 1" class="me-3 mb-2 rounded" loading="lazy">
+                    <img src="{% static 'visaapp/images/partner2.png' %}" alt="Partner 2" class="me-3 mb-2 rounded" loading="lazy">
+                    <img src="{% static 'visaapp/images/partner3.png' %}" alt="Partner 3" class="mb-2 rounded" loading="lazy">
+                </div>
+            </div>
+
+            <!-- Quick Enquiry Form -->
+            <div class="col-lg-5">
+                <div class="p-4 shadow-lg rounded-4 bg-light">
+                    <h3 class="fw-bold mb-4 text-center text-primary">Get Your Free Eligibility Check</h3>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-success text-center">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form id="enquiry-form" action="{% url 'apply' %}" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">Full Name</label>
+                            <input type="text" id="fullName" name="full_name" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="service" class="form-label">Interested Service</label>
+                            <select id="service" name="service" class="form-select" required>
+                                <option value="">Select Service...</option>
+                                <option value="Study Visa">Study Visa</option>
+                                <option value="Work Visa">Work Visa</option>
+                                <option value="PR/Migration">PR/Skilled Migration</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="destination" class="form-label">Preferred Destination</label>
+                            <select id="destination" name="destination_country" class="form-select" required>
+                                <option value="">Select Country...</option>
+                                <option value="Canada">Canada</option>
+                                <option value="Australia">Australia</option>
+                                <option value="UK">UK</option>
+                                <option value="USA">USA</option>
+                                <option value="New Zealand">New Zealand</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Brief Message</label>
+                            <textarea id="message" name="message" class="form-control" rows="2"></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="document" class="form-label">Upload Document (Optional)</label>
+                            <input type="file" id="document" name="supporting_document" class="form-control">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-lg fw-bold text-uppercase">
+                            Submit Enquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- Featured Destinations List -->
+        <section class="py-4 py-md-5 bg-white">
+            <div class="container">
+                <h3 class="text-center fw-bold mb-4" style="color: var(--color-primary);">We Lead You to These Destinations</h3>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <div class="flag-item border shadow-sm">
+                        🇨🇦 Canada
+                    </div>
+                    <div class="flag-item border shadow-sm">
+                        🇦🇺 Australia
+                    </div>
+                    <div class="flag-item border shadow-sm">
+                        🇬🇧 UK
+                    </div>
+                    <div class="flag-item border shadow-sm">
+                        🇺🇸 USA
+                    </div>
+                    <div class="flag-item border shadow-sm">
+                        🇳🇿 New Zealand
+                    </div>
+                    <div class="flag-item border shadow-sm">
+                        🇸🇬 Singapore
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories / Testimonials Carousel -->
+        <section id="success-stories" class="py-5 py-md-5">
+            <div class="container">
+                <h2 class="text-center section-title fw-bold mb-2" style="color: var(--color-primary);">Real Success, Real Stories</h2>
+                <p class="text-center text-muted mb-5">Hear from our clients who achieved their immigration goals.</p>
+
+                <!-- Bootstrap Carousel Component -->
+                <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <!-- Testimonial 1 (Active) -->
+                        <div class="carousel-item active">
+                            <div class="d-flex justify-content-center">
+                                <div class="col-lg-8">
+                                    <div class="testimonial-card text-center">
+                                        <p class="star-rating mb-3">
+                                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                        </p>
+                                        <p class="lead fst-italic">"The team at Krishna Visa Solution made my Canadian PR application completely stress-free. Their attention to detail and clear communication were outstanding. Highly recommended!"</p>
+                                        <div class="d-flex align-items-center justify-content-center mt-4">
+                                            <!-- Portrait Placeholder -->
+                                            <img src="https://placehold.co/50x50/0b5563/ffffff?text=C1" alt="Client 1 Portrait" class="rounded-circle me-3" loading="lazy">
+                                            <div>
+                                                <p class="mb-0 fw-bold" style="color: var(--color-primary);">Anjali Sharma</p>
+                                                <small class="text-muted">Skilled Migration to Canada</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial 2 -->
+                        <div class="carousel-item">
+                            <div class="d-flex justify-content-center">
+                                <div class="col-lg-8">
+                                    <div class="testimonial-card text-center">
+                                        <p class="star-rating mb-3">
+                                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                        </p>
+                                        <p class="lead fst-italic">"They helped me secure my student visa for the UK even with a complex background. The process was transparent, and the fees were exactly as quoted. Excellent service."</p>
+                                        <div class="d-flex align-items-center justify-content-center mt-4">
+                                            <!-- Portrait Placeholder -->
+                                            <img src="https://placehold.co/50x50/0b5563/ffffff?text=C2" alt="Client 2 Portrait" class="rounded-circle me-3" loading="lazy">
+                                            <div>
+                                                <p class="mb-0 fw-bold" style="color: var(--color-primary);">Rajesh Kumar</p>
+                                                <small class="text-muted">Study Visa to UK</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial 3 -->
+                        <div class="carousel-item">
+                            <div class="d-flex justify-content-center">
+                                <div class="col-lg-8">
+                                    <div class="testimonial-card text-center">
+                                        <p class="star-rating mb-3">
+                                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                        </p>
+                                        <p class="lead fst-italic">"From initial consultation to visa grant, their team was supportive and knowledgeable. My work visa for Australia was approved faster than I expected. Thank you, Krishna Visa Solution!"</p>
+                                        <div class="d-flex align-items-center justify-content-center mt-4">
+                                            <!-- Portrait Placeholder -->
+                                            <img src="https://placehold.co/50x50/0b5563/ffffff?text=C3" alt="Client 3 Portrait" class="rounded-circle me-3" loading="lazy">
+                                            <div>
+                                                <p class="mb-0 fw-bold" style="color: var(--color-primary);">Priya Patel</p>
+                                                <small class="text-muted">Work Visa to Australia</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true" style="filter: invert(1); background-color: var(--color-primary); border-radius: 50%;"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true" style="filter: invert(1); background-color: var(--color-primary); border-radius: 50%;"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Latest Blog / News -->
+        <section id="blog" class="py-5 py-md-5 bg-white">
+            <div class="container">
+                <h2 class="text-center section-title fw-bold mb-2" style="color: var(--color-primary);">Latest Insights</h2>
+                <p class="text-center text-muted mb-5">Stay updated with the latest visa and immigration news.</p>
+
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <!-- Blog Item 1 -->
+                    <div class="col">
+                        <div class="card h-100">
+                            <img src="https://placehold.co/600x300/f8f9fa/333333?text=Canada+Updates" class="card-img-top" alt="Blog Image 1" loading="lazy">
+                            <div class="card-body">
+                                <small class="text-muted"><i class="far fa-calendar-alt"></i> June 20, 2025</small>
+                                <h5 class="card-title fw-bold mt-2" style="color: var(--color-primary);">New PR Pathways for International Students in Canada</h5>
+                                <p class="card-text">IRCC introduces new measures to retain international talent...</p>
+                                <a href="/news/ircc-pr-pathways/" class="btn btn-link p-0" style="color: var(--color-accent);">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Blog Item 2 -->
+                    <div class="col">
+                        <div class="card h-100">
+                            <img src="https://placehold.co/600x300/f8f9fa/333333?text=UK+Tier+2" class="card-img-top" alt="Blog Image 2" loading="lazy">
+                            <div class="card-body">
+                                <small class="text-muted"><i class="far fa-calendar-alt"></i> June 15, 2025</small>
+                                <h5 class="card-title fw-bold mt-2" style="color: var(--color-primary);">UK Skilled Worker Visa: Salary Threshold Changes</h5>
+                                <p class="card-text">An overview of the updated salary requirements for Tier 2 visa applicants...</p>
+                                <a href="/news/uk-visa-salary-update/" class="btn btn-link p-0" style="color: var(--color-accent);">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Blog Item 3 -->
+                    <div class="col">
+                        <div class="card h-100">
+                            <img src="https://placehold.co/600x300/f8f9fa/333333?text=Australia+2025" class="card-img-top" alt="Blog Image 3" loading="lazy">
+                            <div class="card-body">
+                                <small class="text-muted"><i class="far fa-calendar-alt"></i> June 1, 2025</small>
+                                <h5 class="card-title fw-bold mt-2" style="color: var(--color-primary);">Australia's Migration Planning Levels for 2025-26</h5>
+                                <p class="card-text">Details on the quotas and focus areas for the next financial year...</p>
+                                <a href="/australia-migration-plan.html/" class="btn btn-link p-0" style="color: var(--color-accent);">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    {% include 'visaapp/includes/footer.html' %}
+    <!-- Floating WhatsApp Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hello%2C%20I%20am%20interested%20in%20visa%20consultation." target="_blank" aria-label="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Firebase SDK Imports (Mandatory for Canvas Environment) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // --- MANDATORY Global Variable Access (DO NOT MODIFY VARIABLE NAMES) ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let firebaseConfig = {};
+        try {
+            firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        } catch (e) {
+            console.error("Firebase config parsing error:", e);
+        }
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app, auth, db, userId;
+
+        /**
+         * Initializes Firebase and authenticates the user.
+         */
+        async function initializeFirebase() {
+            try {
+                if (Object.keys(firebaseConfig).length === 0) {
+                    console.warn("Firebase config is missing. Skipping full initialization.");
+                    return;
+                }
+
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                
+                userId = auth.currentUser?.uid || crypto.randomUUID();
+                console.log("Firebase initialized. User ID:", userId);
+                
+                // Example of simple data logging (optional)
+                await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'app_metadata', 'visit'), {
+                    lastVisit: new Date().toISOString(),
+                    app: 'Krishna Visa Solution Homepage'
+                }, { merge: true });
+
+            } catch (error) {
+                console.error("Firebase Initialization or Auth Error:", error);
+            }
+        }
+
+        // Initialize Firebase on page load
+        initializeFirebase();
+
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const form = document.getElementById('enquiry-form');
+        const successMessage = document.getElementById('form-success-message');
+
+        if (form) {
+            form.addEventListener('submit', function (e) {
+
+                // ❌ NO e.preventDefault() — Django will process POST
+                // Just apply client-side validation
+
+                if (!form.checkValidity()) {
+                    e.preventDefault();     // only stop if invalid
+                    form.classList.add('was-validated');
+                    return;
+                }
+
+                // Form is valid → allow Django POST normally
+                form.classList.remove('was-validated');
+            });
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Bootstrap Carousel
+        const myCarousel = document.getElementById('testimonialCarousel');
+        if (myCarousel) {
+            new bootstrap.Carousel(myCarousel, {
+                interval: 5000,
+                wrap: true
+            });
+        }
+
+    });
+    </script>
+
+</body>
+</html>

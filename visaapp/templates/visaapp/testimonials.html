@@ -1,0 +1,331 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials | Krishna Visa Solution</title>
+    <meta name="description" content="Hear what our successful clients are saying about their visa application experience with us.">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <!-- Note: Assuming 'visaapp/css/style.css' is present as per your base template -->
+    <link rel="stylesheet" href="{% static 'visaapp/css/style.css' %}">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'visaapp/images/favicon.ico' %}" type="image/x-icon">
+
+    <style>
+        /* Define your color variables for consistency */
+        :root {
+            --color-primary: #004d56; /* Dark Teal/Navy */
+            --color-accent: #fbbc04; /* Amber/Yellow */
+            --color-light-bg: #f8f9fa; /* Light Gray */
+            --color-text: #343a40; /* Dark text */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+        }
+        main { flex: 1; }
+
+        /* Floating WhatsApp Button Style */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 50;
+        }
+        .whatsapp-float:hover { background-color: #1ebc59; transform: scale(1.1); transition: 0.3s ease; }
+
+        /* Custom Styles for Testimonial cards - Using brand colors for visual appeal */
+        .testimonial-card-style {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            background-color: white;
+            padding: 1.5rem;
+            border-top: 4px solid var(--color-accent);
+        }
+        .testimonial-card-style:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header (Copied from your provided structure) -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-3">
+                <img src="{% static 'visaapp/images/logo.png' %}" alt="Logo" class="w-14 h-14 object-contain">
+                <span class="text-2xl font-bold text-[var(--color-primary)]">Krishna Visa Solution</span>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Home</a>
+                <a href="/our-services/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Services</a>
+                <a href="/career-counseling/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">How it Works</a>
+                <a href="/success-stories/" class="text-[var(--color-primary)] font-bold">Success Stories</a>
+                <a href="/blog/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Blog</a>
+                <a href="/contact/" class="text-gray-700 hover:text-[var(--color-primary)] font-medium">Contact</a>
+                <a href="/apply/" class="bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] font-semibold px-5 py-2 rounded-lg shadow-md transition">
+                    <i class="fas fa-paper-plane mr-1"></i> Apply
+                </a>
+            </nav>
+
+            <button id="menu-toggle" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex-col bg-white border-t border-gray-200 lg:hidden px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}" class="block text-gray-700 hover:text-[var(--color-primary)]">Home</a>
+            <a href="/our-services/" class="block text-gray-700 hover:text-[var(--color-primary)]">Services</a>
+            <a href="/career-counseling/" class="block text-gray-700 hover:text-[var(--color-primary)]">How it Works</a>
+            <a href="/success-stories/" class="block font-bold text-[var(--color-primary)]">Success Stories</a>
+            <a href="/blog/" class="block text-gray-700 hover:text-[var(--color-primary)]">Blog</a>
+            <a href="/contact/" class="block text-gray-700 hover:text-[var(--color-primary)]">Contact</a>
+            <a href="/apply/" class="block bg-[var(--color-accent)] hover:bg-[#f9a825] text-[var(--color-primary)] text-center py-2 rounded-lg">Apply</a>
+        </div>
+    </header>
+
+    <!-- Main Content: Testimonials Page -->
+    <main class="container mx-auto px-6 py-12 lg:py-16 flex-grow">
+        
+        <!-- Hero/Header Section for Testimonials -->
+        <header class="text-center mb-12 bg-white rounded-xl p-8 lg:p-10 shadow-lg border-b-4 border-[var(--color-primary)]">
+            <i class="fas fa-comments text-5xl text-[var(--color-accent)] mb-4"></i>
+            <h1 class="mt-2 text-4xl font-extrabold text-[var(--color-primary)] sm:text-5xl">
+                Success Stories: What Our Clients Say
+            </h1>
+            <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                Real feedback from real people who achieved their visa dreams with Krishna Visa Solution.
+            </p>
+        </header>
+
+        <!-- Testimonial Cards Grid (Adapted from previous content) -->
+        <section class="py-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Card 1: Adapted to brand colors -->
+                <div class="testimonial-card-style border-t-4 border-[var(--color-accent)]">
+                    <div class="text-3xl text-[var(--color-primary)] mb-4 font-serif">“</div>
+                    <p class="text-gray-700 text-lg italic mb-6 leading-relaxed">
+                        "The team at Krishna Visa Solution provided truly exceptional support. They made the often complex process of securing my study visa incredibly simple and stress-free."
+                    </p>
+                    <div class="flex items-center">
+                        <img class="h-12 w-12 rounded-full object-cover mr-4" 
+                             src="https://placehold.co/150x150/004d56/ffffff?text=AV" 
+                             alt="Anushka Verma's photo"
+                             onerror="this.src='https://placehold.co/150x150/004d56/ffffff?text=AV'">
+                        <div>
+                            <p class="text-base font-bold text-gray-900">Anushka Verma</p>
+                            <p class="text-sm text-[var(--color-primary)]">Digital Marketer, Canada Visa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="testimonial-card-style border-t-4 border-blue-500">
+                    <div class="text-3xl text-blue-500 mb-4 font-serif">“</div>
+                    <p class="text-gray-700 text-lg italic mb-6 leading-relaxed">
+                        "Fast, reliable, and thorough. I highly recommend their services for anyone aiming for a US student visa. I got my documents compiled perfectly on the first attempt."
+                    </p>
+                    <div class="flex items-center">
+                        <img class="h-12 w-12 rounded-full object-cover mr-4" 
+                             src="https://placehold.co/150x150/3b82f6/ffffff?text=VJ" 
+                             alt="Vinay Joshi's photo"
+                             onerror="this.src='https://placehold.co/150x150/3b82f6/ffffff?text=VJ'">
+                        <div>
+                            <p class="text-base font-bold text-gray-900">Vinay Joshi</p>
+                            <p class="text-sm text-blue-600">Engineering Student, USA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="testimonial-card-style border-t-4 border-red-500">
+                    <div class="text-3xl text-red-500 mb-4 font-serif">“</div>
+                    <p class="text-gray-700 text-lg italic mb-6 leading-relaxed">
+                        "From university selection to visa interview prep, the guidance was top-notch. Thanks to Krishna Visa Solution, I am now studying in the UK!"
+                    </p>
+                    <div class="flex items-center">
+                        <img class="h-12 w-12 rounded-full object-cover mr-4" 
+                             src="https://placehold.co/150x150/ef4444/ffffff?text=NK" 
+                             alt="Neha Kapoor's photo"
+                             onerror="this.src='https://placehold.co/150x150/ef4444/ffffff?text=NK'">
+                        <div>
+                            <p class="text-base font-bold text-gray-900">Neha Kapoor</p>
+                            <p class="text-sm text-red-600">Management Graduate, UK</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 4 (New) -->
+                <div class="testimonial-card-style border-t-4 border-green-500">
+                    <div class="text-3xl text-green-500 mb-4 font-serif">“</div>
+                    <p class="text-gray-700 text-lg italic mb-6 leading-relaxed">
+                        "The financial documentation advice was invaluable. I was worried about the Australian visa requirements, but the team guided me perfectly."
+                    </p>
+                    <div class="flex items-center">
+                        <img class="h-12 w-12 rounded-full object-cover mr-4" 
+                             src="https://placehold.co/150x150/10b981/ffffff?text=RP" 
+                             alt="Ravi Prasad's photo"
+                             onerror="this.src='https://placehold.co/150x150/10b981/ffffff?text=RP'">
+                        <div>
+                            <p class="text-base font-bold text-gray-900">Ravi Prasad</p>
+                            <p class="text-sm text-green-600">Accountant, Australia</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 5 (New) -->
+                <div class="testimonial-card-style border-t-4 border-purple-500">
+                    <div class="text-3xl text-purple-500 mb-4 font-serif">“</div>
+                    <p class="text-gray-700 text-lg italic mb-6 leading-relaxed">
+                        "Extremely professional. Every query was answered quickly, and I felt confident throughout the entire application journey."
+                    </p>
+                    <div class="flex items-center">
+                        <img class="h-12 w-12 rounded-full object-cover mr-4" 
+                             src="https://placehold.co/150x150/8b5cf6/ffffff?text=ST" 
+                             alt="Simran Tandon's photo"
+                             onerror="this.src='https://placehold.co/150x150/8b5cf6/ffffff?text=ST'">
+                        <div>
+                            <p class="text-base font-bold text-gray-900">Simran Tandon</p>
+                            <p class="text-sm text-purple-600">Research Scholar, Canada</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 (New) -->
+                <div class="testimonial-card-style border-t-4 border-yellow-500">
+                    <div class="text-3xl text-yellow-500 mb-4 font-serif">“</div>
+                    <p class="text-gray-700 text-lg italic mb-6 leading-relaxed">
+                        "The best visa consultancy I've worked with. Clear processes and continuous communication made all the difference for my student visa."
+                    </p>
+                    <div class="flex items-center">
+                        <img class="h-12 w-12 rounded-full object-cover mr-4" 
+                             src="https://placehold.co/150x150/f59e0b/ffffff?text=AK" 
+                             alt="Arjun Kadam's photo"
+                             onerror="this.src='https://placehold.co/150x150/f59e0b/ffffff?text=AK'">
+                        <div>
+                            <p class="text-base font-bold text-gray-900">Arjun Kadam</p>
+                            <p class="text-sm text-yellow-600">MBA Candidate, Australia</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        
+        <!-- CTA Section (Adapted to primary brand colors) -->
+        <div class="text-center mt-12 bg-[var(--color-primary)] text-white p-8 rounded-xl shadow-xl">
+            <h3 class="text-3xl font-bold mb-3">Ready to Start Your Success Story?</h3>
+            <p class="text-lg mb-6">Talk to our Study Visa experts today and take the first step towards your future.</p>
+            <a href="/apply/" class="inline-flex items-center bg-[var(--color-accent)] text-[var(--color-primary)] font-bold py-3 px-10 rounded-lg transition duration-300 hover:bg-[#f9a825] transform hover:scale-105 shadow-lg">
+                <i class="fa-solid fa-arrow-alt-circle-right mr-2"></i> Book Your Free Consultation
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer (Copied from your provided structure) -->
+    <footer id="contact" class="bg-[#004d56] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h5 class="font-bold mb-3 text-[var(--color-accent)]">Krishna Visa Solution</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i> Company Address Line 1, City, State, ZIP 123456</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +91-XXXXXXXXXX</p>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i> 
+                        <a href="mailto:info@krishnavisasolution.com" class="underline">info@krishnavisasolution.com</a>
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold mb-3">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/our-services/" class="hover:underline">Our Services</a></li>
+                        <li><a href="/our-process/" class="hover:underline">Process</a></li>
+                        <li><a href="/testimonials/" class="hover:underline">Testimonials</a></li>
+                        <li><a href="/blog/" class="hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h5 class="font-bold mb-3">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy/" class="hover:underline">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions/" class="hover:underline">Terms & Conditions</a></li>
+                        <li><a href="/faq/" class="hover:underline">FAQ</a></li>
+                        <li><a href="/site-map/" class="hover:underline">Site Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter & Social -->
+                <div>
+                    <h5 class="font-bold mb-3">Stay Connected</h5>
+                    <p class="mb-3">Subscribe to our newsletter for updates.</p>
+                    <form action="#" method="POST" class="flex mb-4">
+                        <input type="email" placeholder="Your Email" required
+                            class="w-full p-2 rounded-l-lg text-gray-700 focus:outline-none">
+                        <button type="submit" class="bg-[var(--color-accent)] text-[var(--color-primary)] font-semibold px-4 rounded-r-lg">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex space-x-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <hr class="my-6 border-gray-300/20">
+            <div class="text-center text-sm">
+                &copy; 2025 Krishna Visa Solution. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button (Copied from your provided structure) -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts (For Mobile Menu) -->
+    <script>
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        toggle.addEventListener("click", () => {
+            menu.classList.toggle("hidden");
+        });
+    </script>
+
+</body>
+</html>
